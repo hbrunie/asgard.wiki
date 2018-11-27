@@ -6,20 +6,6 @@ repositories. This allows new code to undergo review and testing in an effort to
 increase quality and maintainability, a better release process, and protection
 of the main shared repository.
 
-The overview of a typical way to contribute code to the ASGarD project goes
-like:
-
-## Code documentation
-New code in pull requests should be thoroughly documented using Doxygen. Here is
-a checklist to consider:
-- Do comments exist and describe the _intent_ of the code?
-- Are all functions commented?
-- Is any unusual behavior or edge-case handling described?
-- Is the use and function of third-party libraries documented?
-- Are data structures and units of measurement explained?
-- Is there any incomplete code? If so, should it be removed or flagged with a
-  suitable marker like ‘TODO’?
-
 # Workflow process
 
 This section will first describe how to set up a git environment to use Gitlab

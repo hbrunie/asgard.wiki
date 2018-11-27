@@ -20,10 +20,18 @@ requests are expected to have some number of requested changes.
     - [ ] asserts are used for function pre and post conditions
     - [ ] all return values are checked and handled
 - [ ] Testing
-    - [ ] All code paths are tested
+    - [ ] all code paths are tested
 - [ ] Readability
     - [ ] self-documenting code: descriptive variable/function/class names, etc.
     - [ ] clang-formatted
-    - [ ] documenting comments
+    - [ ] functions and data structures are appropriately sized and scoped
+- [ ] Documentation
+    - [ ] comments exist and describe the _intent_ of the code?
+    - [ ] Are all functions commented?
+    - [ ] any unusual behavior or edge-case handling is described
+    - [ ] the use and function of third-party libraries documented
+    - [ ] data structures and units of measurement explained
+    - [ ] Is there any incomplete code? If so, should it be removed or flagged with
+          a suitable marker like ‘TODO’?
 
 Refer to the [Thoughtbot guide to code reviews](https://github.com/thoughtbot/guides/tree/master/code-review)
