@@ -2,19 +2,31 @@ These are some pages to help developers get familiar with the workflow that is
 used in the ASGarD project; anyone who intends to contribute code to ASGarD is
 assumed to be familiar with the pages in this section of the wiki.
 
-## Contributing code [workflow](/dev/contributing-workflow)
+## [Contributing code workflow](/dev/contributing-workflow)
 
-## ASGarD project [coding standards and conventions](/dev/coding-standards)
+This page is for developers who wish to contribute code to the main ASGarD codebase.
+It explains our process and expectations.
 
-## How to do [code reviews](/dev/code-reviews)
+## [ASGarD project coding standards and conventions](/dev/coding-standards)
 
-## For an explanation of working in a forked git repo while keeping up to date
+A quick summary of our coding standards and references to general materials
+about C++ and development best practices.
 
-## with upstream work, see [this page about repo configuration variants](/dev/forked-repo-workflows)
+## [How to do code reviews](/dev/code-reviews)
 
-## A page [for maintainers](/dev/for-maintainers)
+All code in the ASGarD undergoes peer review. This summarizes the process and
+contains a checklist of things that reviewers should be looking for.
 
-## Opening Issues
+## Forked repo workflows
+
+For an explanation of working in a forked git repo while keeping up to date
+with upstream work, see [this page about repo configuration variants](/dev/forked-repo-workflows)
+
+## [A page for maintainers](/dev/for-maintainers)
+
+How to handle pull requests, make versioned releases, etc.
+
+## Using Issues
 
 For developers, when using issues remember to:
 - label all issues; try to use existing label(s) to avoid over-proliferation
