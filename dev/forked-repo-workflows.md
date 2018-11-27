@@ -10,6 +10,8 @@ configuration; the _daily development workflow remains the same with either
 choice._ Variant #1 is preferred because it is typically safer (see bold text in
 the [variant #2 section](https://github.com/QMCPACK/qmcpack/wiki/Git-repo-layout-variants#variant-2---no-upstream-qmcpackqmcpack-as-origin)).
 
+[link](#workflow-summary)
+
 First, it will be helpful to define some terminology:
 
 - __origin__ refers to the remote repository that the local repository was
