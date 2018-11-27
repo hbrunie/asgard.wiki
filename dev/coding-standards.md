@@ -1,4 +1,17 @@
 
+This project aims to have maintainable code, and as such developers wishing to
+contribute code must make a non-trivial amount of effort to ensure that the code
+base remains as correct, understandable, and pleasant to work with as possible.
+
+There are many resources available, but we generally try to follow
+community-wide best practices. Some good resources that C++ developers should in
+general be familiar with, are:
+- [ISO C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+- [C++ Best Practices](https://github.com/lefticus/cppbestpractices/blob/master/00-Table_of_Contents.md)
+    - Specifically, [Style](https://github.com/lefticus/cppbestpractices/blob/master/03-Style.md)
+
+Some specific choices that we want to highlight for the ASGarD project:
+
 - naming conventions
     - names are as descriptive as possible
     - `snake_case` or `Snake_case` and not `camelCase` or `CamelCase`
@@ -6,18 +19,24 @@
     - variables, (including object instances) and class members start with lowercase
     - compile-time constants, including template parameters are `ALL_CAPS`
 - hygiene
-    - value semantics (pass and return by value)
+    - value semantics (prefer to pass and return by value)
+        - use [rule of 5](https://en.cppreference.com/w/cpp/language/rule_of_three)
+          to ensure proper move semantics
     - use RAII - no raw pointers, no raw new(), no malloc() (buried as deeply
       into owning types as possible)
     - use `auto` when appropriate, but not at the expense of understandability
-    - avoid use of ifdef
+    - avoid use of ifdefs especially, and preprocessor macros in general
 - components
-    - 3 files, even if empty
-    - component header is first
+    - always 3 files, even if empty
+    - the component's header is always first, the rest are in alphabetical order
     - pragma once all header files
 - avoid using C++ exceptions
     - less confusion in (parallel) error code paths
-    - enable more compiler/std optimizations
+    - enable (possibly) more compiler/std optimizations
 - avoid using C++ dynamic polymorphism (virtual functions / inheritance)
     - difficult to combine with static polymorphism
     - vtable difficulty in some accelerator runtimes / disjoint memory spaces
+
+**We are constantly revising and updating these standards for the ASGarD
+project. If you have suggestions on how to improve them, please feel welcome to
+[open and issue](https://code.ornl.gov/asgard/asgard/issues/new)**
