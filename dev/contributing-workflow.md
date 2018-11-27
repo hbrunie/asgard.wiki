@@ -39,7 +39,7 @@ you. This page currently assumes the preferred [variant #1](/dev/forked-repo-wor
 ## Workflow summary
 **Note: Just reading this summary won't be enough the first time. Read the whole document!.**
 
-(Using variant #1 as described in [this page](/dev/forked-repo-workflows#variant1).)
+(Using variant 1 as described in [this page](/dev/forked-repo-workflows).)
 
 1. [Open an Issue](https://code.ornl.gov/asgard/asgard/issues/new) with the
    `code` label before starting work. Describe the proposed changes.
@@ -109,7 +109,12 @@ config` for more details.
 
 ### Advanced git settings
 
-- You can see information about the current branch and state of a repository directly in a Bash or Zsh prompt using "git prompt" (https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).  It only adds the git-related information to the prompt when the current directory is part of a git repository. Instructions for BASH-family shells are included in the script. This is the excerpt from my .zshrc that configures the prompt:
+- You can see information about the current branch and state of a repository
+  directly in a Bash or Zsh prompt using "git prompt"
+  (https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).  It
+  only adds the git-related information to the prompt when the current directory
+  is part of a git repository. Instructions for BASH-family shells are included
+  in the script. This is the excerpt from my .zshrc that configures the prompt:
 
         source ~/.git-prompt.sh
         setopt prompt_subst
@@ -121,45 +126,58 @@ config` for more details.
 
         PROMPT='$WHITE%m$CYAN:$CYAN%3~$YELLOW$(__git_ps1 "(%s)")$CYAN-| $NOCOLOR'
 
-    This configuration will cause the left side prompt to show the current branch name, if there are untracked files in the repository, if there are uncommitted changes in the repository, and whether the local branch is behind or ahead of the remote tracking branch.
+    This configuration will cause the left side prompt to show the current
+    branch name, if there are untracked files in the repository, if there are
+    uncommitted changes in the repository, and whether the local branch is
+    behind or ahead of the remote tracking branch.
 
-### Forking QMCPACK on Gitlab
-In order to fork the QMCPACK repository, go to https://github.com/QMCPACK/qmcpack and press the "Fork" button in the upper right corner.
+### Forking ASGarD on Gitlab
+In order to fork the ASGarD repository, go to https://code.ornl.gov/asgard/asgard
+and press the "Fork" button in the upper part of the page.
 
-[[images/fork_arrow.png]]
+Forking a repository will create a copy of it under your own Gitlab user account
+where you will be able to publish your changes before submitting a pull request
+back to the original ASGarD public code base.
 
-Forking a repository will create a copy of it under your own GitHub user account where you will be able to publish your changes before submitting a pull request back to the original QMCPACK public code base.
+### Clone your ASGarD fork
+Cloning your ASGarD fork will download the code to your local machine so that
+you can make edits. This downloads the entire repository.
 
-### Clone your QMCPACK fork
-Cloning your QMCPACK fork will download the code to your local machine so that you can make edits. This downloads the entire repository (currently ~430MB).
+    $ git clone https://code.ornl.gov/gitlab_id/asgard.git
 
-    $ git clone https://github.com/github_user_id/qmcpack.git
+To avoid typing your username for remote git operations, you can modify the
+above command to add your GitHub user ID before the URL:
 
-To avoid typing your username for remote git operations, you can modify the above command to add your GitHub user ID before the URL:
+    $ git clone https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git
 
-    $ git clone https://github_user_id@github.com/github_user_id/qmcpack.git
-
-At this point, your git-QMCPACK development environment should be set up and ready for day-to-day development activities.
+At this point, your git-asgard development environment should be set up and
+ready for day-to-day development activities.
 
 ## Create a separate branch
 
-All development in QMCPACK should take place in "topic branches" or "feature branches." These are created from the long-lived `develop` branch, and once completed, they will be merged back into `develop` via a pull request. Branch names should be a brief description of the branch's purpose, and could include an issue or bug number.
+All development in ASGarD should take place in "topic branches" or "feature
+branches." These are created from the long-lived `develop` branch, and once
+completed, they will be merged back into `develop` via a pull request. Branch
+names should be a brief description of the branch's purpose, and could include
+an issue or bug number.
 
-If it has been a while since you cloned the local repository, you may want to be sure your local `develop` branch is up to date with QMCPACK/qmcpack's `develop`:
+If it has been a while since you cloned the local repository, you may want to be
+sure your local `develop` branch is up to date with asgard/asgard's `develop`:
 
-1. (One time only) Be sure that you have your local repository configured to see the upstream branches.
+1. (One time only) Be sure that you have your local repository configured to see
+   the upstream branches.
 
         $ git remote -v
-        origin  https://grahamlopez@github.com/grahamlopez/qmcpack.git (fetch)
-        origin  https://grahamlopez@github.com/grahamlopez/qmcpack.git (push)
+        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (fetch)
+        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (push)
 
-        $ git remote add upstream https://grahamlopez@github.com/QMCPACK/qmcpack.git
+        $ git remote add upstream https://gitlab_id@github.com/asgard/asgard.git
 
         $ git remote -v
-        origin  https://grahamlopez@github.com/grahamlopez/qmcpack.git (fetch)
-        origin  https://grahamlopez@github.com/grahamlopez/qmcpack.git (push)
-        upstream    https://grahamlopez@github.com/QMCPACK/qmcpack (fetch)
-        upstream    https://grahamlopez@github.com/QMCPACK/qmcpack (push)
+        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (fetch)
+        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (push)
+        upstream    https://gitlab_id@code.ornl.gov/asgard/asgard (fetch)
+        upstream    https://gitlab_id@code.ornl.gov/asgard/asgard (push)
 
 2. (One time only) Configure your local 'develop' branch to track upstream.
 
@@ -168,22 +186,23 @@ If it has been a while since you cloned the local repository, you may want to be
         remote: Compressing objects: 100% (36/36), done.
         remote: Total 75 (delta 38), reused 24 (delta 24), pack-reused 15
         Unpacking objects: 100% (75/75), done.
-        From https://github.com/QMCPACK/qmcpack
+        From https://code.ornl.gov/asgard/asgard
          * [new branch]      develop    -> upstream/develop
          * [new branch]      master     -> upstream/master
          * [new tag]         v3.0.0     -> v3.0.0
-        
+
         $ git branch -vv
         * develop 81f7038 [origin/develop] Some current commit message from the logs
 
         $ git branch develop -u upstream/develop
         Branch develop set up to track remote branch develop from upstream.
-          
-     
+
+
         $ git branch -vv
         * develop 81f7038 [upstream/develop] Some current commit message from the logs
 
-    (If your git version doesn't support `git branch -u`, see the [FAQ/Troubleshooting](https://github.com/QMCPACK/qmcpack/wiki/Development-workflow#faqtroubleshooting) at the bottom of the page.)
+    (If your git version doesn't support `git branch -u`, see the
+    [FAQ/Troubleshooting](#faqtroubleshooting) at the bottom of the page.)
 
 2. Pull new changes from the upstream repository into your local repository.
 
@@ -195,9 +214,10 @@ If it has been a while since you cloned the local repository, you may want to be
         $ git checkout develop
         $ git checkout -b <feature_branch>
 
-To see all of the branches in your local repository with some useful information about them, use
+To see all of the branches in your local repository with some useful information
+about them, use
 
-    $ git branch -vv 
+    $ git branch -avv
 
 ## Code modification and testing
 
