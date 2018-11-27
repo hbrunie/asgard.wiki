@@ -37,7 +37,7 @@ First, it will be helpful to define some terminology:
 You can always use `git branch -vv` to see how the local branches have been
 configured to track various remotes.
 
-# Variant 1 - asgard/asgard as upstream; gitlab_user_id/asgard as origin
+# Variant 1 - asgard/asgard as upstream; gitlab_user_id/asgard as origin[](#variant1)
 
 Note that this variant is the same workflow that is described on the main
 [Development Workflow page](/dev/Development-workflow) page.
