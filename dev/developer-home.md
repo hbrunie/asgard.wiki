@@ -12,7 +12,7 @@ It explains our process and expectations.
 A quick summary of our coding standards and references to general materials
 about C++ and development best practices.
 
-## [How to do code reviews](/dev/code-reviews)
+## [Code reviews checklist](/dev/code-reviews)
 
 All code in the ASGarD undergoes peer review. This summarizes the process and
 contains a checklist of things that reviewers should be looking for.
