@@ -7,6 +7,7 @@ assumed to be familiar with the pages in this section of the wiki.
 - How to do [code reviews](/dev/code-reviews)
 - For an explanation of working in a forked git repo while keeping up to date
   with upstream work, see [this page about repo configuration variants](/dev/forked-repo-workflows)
+- A page [for maintainers](/dev/for-maintainers)
 
 # Opening Issues
 
