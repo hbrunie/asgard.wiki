@@ -2,9 +2,12 @@ This page summarizes two alternate ways of organizing your git development
 workflow with respect to the main project asgard/asgard repository, your own
 fork on Gitlab at gitlab_user_id/asgard, and your local working respository.
 
+**if you have no reason/preference to choose one over the other, understand and
+use Variant 1**
+
 You might notice that the major difference in these variants is the one time
-configuration; the daily development workflow remains the same with either
-choice. Variant #1 is preferred because it is typically safer (see bold text in
+configuration; the _daily development workflow remains the same with either
+choice._ Variant #1 is preferred because it is typically safer (see bold text in
 the [variant #2 section](https://github.com/QMCPACK/qmcpack/wiki/Git-repo-layout-variants#variant-2---no-upstream-qmcpackqmcpack-as-origin)).
 
 First, it will be helpful to define some terminology:

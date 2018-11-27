@@ -1,0 +1,23 @@
+
+- naming conventions
+    - names are as descriptive as possible
+    - `snake_case` or `Snake_case` and not `camelCase` or `CamelCase`
+    - class names start with uppercase
+    - variables, (including object instances) and class members start with lowercase
+    - compile-time constants, including template parameters are `ALL_CAPS`
+- hygiene
+    - value semantics (pass and return by value)
+    - use RAII - no raw pointers, no raw new(), no malloc() (buried as deeply
+      into owning types as possible)
+    - use `auto` when appropriate, but not at the expense of understandability
+    - avoid use of ifdef
+- components
+    - 3 files, even if empty
+    - component header is first
+    - pragma once all header files
+- avoid using C++ exceptions
+    - less confusion in (parallel) error code paths
+    - enable more compiler/std optimizations
+- avoid using C++ dynamic polymorphism (virtual functions / inheritance)
+    - difficult to combine with static polymorphism
+    - vtable difficulty in some accelerator runtimes / disjoint memory spaces
