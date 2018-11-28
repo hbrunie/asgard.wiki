@@ -16,8 +16,8 @@ requests are expected to have some number of requested changes.
     - [ ] physical placement: appropriate component, directory, etc.
     - [ ] dependencies are managed well and minimized as much as possible
 - [ ] Correctness
-    - [ ] it is const correct
-    - [ ] asserts are used for function pre and post conditions
+    - [ ] it is `const` correct
+    - [ ] `assert()`s are used for function pre and post conditions
     - [ ] all return values are checked and handled
 - [ ] Testing
     - [ ] all code paths are tested
