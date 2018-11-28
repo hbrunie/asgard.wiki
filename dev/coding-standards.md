@@ -29,7 +29,7 @@ Some specific choices that we want to highlight for the ASGarD project:
 - components
     - always 3 files, even if empty
     - the component's header is always first, the rest are in alphabetical order
-    - pragma once all header files
+    - pragma once all header files. prefer over include guards
 - avoid using C++ exceptions
     - less confusion in (parallel) error code paths
     - enable (possibly) more compiler/std optimizations
