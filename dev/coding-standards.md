@@ -3,6 +3,12 @@ This project aims to have maintainable code, and as such developers wishing to
 contribute code must make a non-trivial amount of effort to ensure that the code
 base remains as correct, understandable, and pleasant to work with as possible.
 
+**We are constantly revising and updating these standards for the ASGarD
+project. If you have suggestions on how to improve them, please feel welcome to
+[open and issue](https://code.ornl.gov/asgard/asgard/issues/new)**
+
+# C++
+
 There are many resources available, but we generally try to follow
 community-wide best practices. Some good resources that C++ developers should in
 general be familiar with, are:
@@ -28,7 +34,8 @@ Some specific choices that we want to highlight for the ASGarD project:
     - avoid use of ifdefs especially, and preprocessor macros in general
 - components
     - always 3 files, even if empty
-    - the component's header is always first, the rest are in alphabetical order
+    - the component's header is always included first, skip a line, then the
+      remaining includes are in alphabetical order
     - pragma once all header files. prefer over include guards
 - avoid using C++ exceptions
     - less confusion in (parallel) error code paths
@@ -37,6 +44,12 @@ Some specific choices that we want to highlight for the ASGarD project:
     - difficult to combine with static polymorphism
     - vtable difficulty in some accelerator runtimes / disjoint memory spaces
 
-**We are constantly revising and updating these standards for the ASGarD
-project. If you have suggestions on how to improve them, please feel welcome to
-[open and issue](https://code.ornl.gov/asgard/asgard/issues/new)**
+# CMake
+
+- preface all project-specific variables with `ASGARD_`
+- use `option()` instead of `set(...CACHE...)`
+- always prefer `target_` versions of commands
+  (e.g.  `target_include_directories()`)
+- include `PRIVATE`/`INTERFACE`/`PUBLIC` with all `target_link_` and related commands
+- use generator expressions for more concise and robust checks, but balance with
+  readability
