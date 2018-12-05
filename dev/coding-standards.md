@@ -58,6 +58,7 @@ Some specific choices that we want to highlight for the ASGarD project:
 - avoid using C++ dynamic polymorphism (virtual functions / inheritance)
     - difficult to combine with static polymorphism
     - vtable difficulty in some accelerator runtimes / disjoint memory spaces
+- prefer signed integers; do not use unsigned to represent non-negative quantities
 
 # CMake
 
