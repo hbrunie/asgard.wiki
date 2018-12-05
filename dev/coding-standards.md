@@ -44,6 +44,8 @@ Some specific choices that we want to highlight for the ASGarD project:
           remaining includes are in alphabetical order
         - pragma once all header files. prefer over include guards
     - classes
+        - use [`explicit`](https://en.cppreference.com/w/cpp/language/explicit)
+          for non-converting constructors
         - in order: `public:`, then `protected:`, then `private:` if present
         - in order: constructor(s), destructor, copy constructors, move constructors,
           operators, non mutators, mutators
