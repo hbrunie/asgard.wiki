@@ -35,3 +35,6 @@ For developers, when using issues remember to:
     - "This issue is closed by the fix in PR !103"
     - "That is some dodgy code in cb5cfe97"
 
+## Miscellaneous
+
+- [functional diagram of the pre-ASGarD code](/dev/pre-asgard)
