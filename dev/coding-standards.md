@@ -24,6 +24,7 @@ Some specific choices that we want to highlight for the ASGarD project:
     - class names start with uppercase
     - variables, (including object instances) and class members start with lowercase
     - compile-time constants, including template parameters are `ALL_CAPS`
+    - private members begin with a single underscore e.g. `int _data_member`
 - hygiene
     - avoid `using namespace ...` and minimize `using` and `typedef`
     - use `assert()` as much as possible
@@ -45,7 +46,8 @@ Some specific choices that we want to highlight for the ASGarD project:
     - classes
         - in order: `public:`, then `protected:`, then `private:` if present
         - in order: constructor(s), destructor, copy constructors, move constructors,
-          non mutators, mutators
+          operators, non mutators, mutators
+        - private members begin with a single underscore e.g. `int _data_member`
     - variables are declared as close as possible to first use
     - variables(/classes) are initialized(/instantiated) at declaration
 - avoid using C++ exceptions
