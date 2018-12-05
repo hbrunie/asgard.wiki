@@ -1,0 +1,1 @@
+![pre-asgard](/uploads/e8b64cc5960802de1ce15c62b36e73cb/pre-asgard.png)
