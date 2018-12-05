@@ -25,6 +25,7 @@ Some specific choices that we want to highlight for the ASGarD project:
     - variables, (including object instances) and class members start with lowercase
     - compile-time constants, including template parameters are `ALL_CAPS`
 - hygiene
+    - avoid `using namespace ...` and minimize `using` and `typedef`
     - use `assert()` as much as possible
     - prefer value semantics (prefer to pass and return by value)
         - use [rule of 5](https://en.cppreference.com/w/cpp/language/rule_of_three)
