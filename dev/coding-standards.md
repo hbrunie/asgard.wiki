@@ -29,15 +29,24 @@ Some specific choices that we want to highlight for the ASGarD project:
     - prefer value semantics (prefer to pass and return by value)
         - use [rule of 5](https://en.cppreference.com/w/cpp/language/rule_of_three)
           to ensure proper move semantics
-    - use RAII - no raw pointers, no raw new(), no malloc() (buried as deeply
-      into owning types as possible)
+    - use RAII and no raw pointers, no raw new(), no malloc() (these are buried as
+      deeply into owning types as possible)
     - use `auto` when appropriate, but not at the expense of understandability
     - avoid use of ifdefs especially, and preprocessor macros in general
-- components
-    - always 3 files, even if empty
-    - the component's header is always included first, skip a line, then the
-      remaining includes are in alphabetical order
-    - pragma once all header files. prefer over include guards
+- structure
+    - source files are defined as components
+        - logical unit of functionality
+        - always 3 files: `component.hpp`, `component.cpp` (even if empty),
+          `component_tests.cpp`
+        - the component's header is always included first, skip a line, then the
+          remaining includes are in alphabetical order
+        - pragma once all header files. prefer over include guards
+    - classes
+        - in order: `public:`, then `protected:`, then `private:` if present
+        - in order: constructor(s), destructor, copy constructors, move constructors,
+          non mutators, mutators
+    - variables are declared as close as possible to first use
+    - variables(/classes) are initialized(/instantiated) at declaration
 - avoid using C++ exceptions
     - less confusion in (parallel) error code paths
     - enable (possibly) more compiler/std optimizations
