@@ -1,0 +1,1 @@
+- Right now, CI runners must run from the forked repos, not from asgard/asgard. See [Pipelines for Merge Requests issue 23902](https://gitlab.com/gitlab-org/gitlab-ce/issues/23902)
