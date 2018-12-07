@@ -40,4 +40,12 @@ docker run --rm -t -i -v /srv/gitlab-runner/config:/etc/gitlab-runner --name git
   --tag-list "docker,fusiont5,asgard" \
   --run-untagged \
   --locked="false"
+
+## run the docker runner
+```
+docker run -d --name gitlab-runner --network host --restart always \              |12:01:51
+   -v /srv/gitlab-runner/config:/etc/gitlab-runner \
+   -v /var/run/docker.sock:/var/run/docker.sock \
+   gitlab/gitlab-runner:latest
+```
 ```
