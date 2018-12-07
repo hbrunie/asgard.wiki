@@ -18,7 +18,7 @@ docker run --rm -t -i -v /srv/gitlab-runner/config:/etc/gitlab-runner --name git
 
 ### run the docker runner
 ```
-docker run -d --name gitlab-runner --network host --restart always \              |12:01:51
+docker run -d --name gitlab-runner --network host --restart always \
    -v /srv/gitlab-runner/config:/etc/gitlab-runner \
    -v /var/run/docker.sock:/var/run/docker.sock \
    gitlab/gitlab-runner:latest
