@@ -14,6 +14,7 @@ docker run --rm -t -i -v /srv/gitlab-runner/config:/etc/gitlab-runner --name git
   --tag-list "docker,fusiont5,asgard" \
   --run-untagged \
   --locked="false"
+```
 
 ### run the docker runner
 ```
