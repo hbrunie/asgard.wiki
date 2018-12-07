@@ -38,3 +38,4 @@ For developers, when using issues remember to:
 ## Miscellaneous
 
 - [functional diagram of the pre-ASGarD code](/dev/pre-asgard)
+- [using code.ornl.gov Gitlab CI](/dev/gitlab-ci)
