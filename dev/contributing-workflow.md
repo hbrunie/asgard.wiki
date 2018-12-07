@@ -1,10 +1,14 @@
 
 # Contributing code
 
-We use the [gitflow model](/git/git-workflow) of development with forked
+We use the [gitflow model](/git/git-workflow) of development, but without forked
 repositories. This allows new code to undergo review and testing in an effort to
-increase quality and maintainability, a better release process, and protection
-of the main shared repository.
+increase quality and maintainability, a better release process.
+
+This simplified gitflow is also described as
+[gitlab flow](https://docs.gitlab.com/ee/workflow/gitlab_flow.html),
+where ASGarD also uses release branches.
+
 
 # Workflow process
 
@@ -17,32 +21,22 @@ can commence. This is a cyclic process that starts with creating a new branch
 for a feature, and ends when that feature branch gets merged into the public
 asgard repository via a pull request.
 
-Note that there are various (equally valid) ways to organize your own
-repositories, clones, remotes, etc. [This page](/dev/forked-repo-workflows)
-compares two common variants; see that page to decide which is preferable to
-you. This page currently assumes the preferred [variant #1](/dev/forked-repo-workflows).
-
 ## Workflow summary
 **Note: Just reading this summary won't be enough the first time. Read the whole document!.**
 
-(Using variant 1 as described in [this page](/dev/forked-repo-workflows).)
-
 1. [Open an Issue](https://code.ornl.gov/asgard/asgard/issues/new) with the
    `code` label before starting work. Describe the proposed changes.
-2. Setup your environment and fork the project on Gitlab from asgard/asgard to
-   create your copy userid/asgard
-3. Clone the code from userid/asgard: `git clone <repo_url>`
-4. Create a new branch from 'develop' for your bugfix, feature, or enhancement,
-   and checkout this new branch: `git checkout -b <feature_branch>`
+4. Create a new branch from 'master' for your bugfix, feature, or enhancement,
+   and checkout this new branch: `git checkout -b <uid>/<feature_branch>`
 5. Commit your changes: `git commit` (be sure your [environment is correctly configured for committing](#basic-git-settings))
-6. Push the changes in your branch to your copy userid/asgard : `git push -u origin <feature_branch>`.
+6. Push the changes in your branch to asgard/asgard : `git push -u origin <feature_branch>`.
 7. Submit your change to asgard/asgard by opening a pull request. After
    submitting the PR, the code is reviewed by the reviewers/maintainers
    according to the [Code review checklist](/dev/code-reviews)
    Once the reviewers and PR author reach an agreement, the author asks a
    maintainer to merge the changes.
 8. After the PR is merged, delete the local branch `git branch -d <feature_branch>`
-   and/or remote branch in your fork: `git push origin :<feature_branch>`
+   if desired. It will automatically be deleted in the upstream repository.
 
 ## Setup your environment
 
@@ -117,24 +111,16 @@ config` for more details.
     uncommitted changes in the repository, and whether the local branch is
     behind or ahead of the remote tracking branch.
 
-### Forking ASGarD on Gitlab
-In order to fork the ASGarD repository, go to https://code.ornl.gov/asgard/asgard
-and press the "Fork" button in the upper part of the page.
-
-Forking a repository will create a copy of it under your own Gitlab user account
-where you will be able to publish your changes before submitting a pull request
-back to the original ASGarD public code base.
-
-### Clone your ASGarD fork
-Cloning your ASGarD fork will download the code to your local machine so that
+### Clone your copy of the ASGarD repo
+Cloning your ASGarD copy will download the code to your local machine so that
 you can make edits. This downloads the entire repository.
 
-    $ git clone https://code.ornl.gov/gitlab_id/asgard.git
+    $ git clone https://code.ornl.gov/asgard/asgard.git
 
 To avoid typing your username for remote git operations, you can modify the
 above command to add your Gitlab user ID before the URL:
 
-    $ git clone https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git
+    $ git clone https://gitlab_id@code.ornl.gov/asgard/asgard.git
 
 At this point, your git-asgard development environment should be set up and
 ready for day-to-day development activities.
@@ -142,63 +128,23 @@ ready for day-to-day development activities.
 ## Create a separate branch
 
 All development in ASGarD should take place in "topic branches" or "feature
-branches." These are created from the long-lived `develop` branch, and once
-completed, they will be merged back into `develop` via a pull request. Branch
-names should be a brief description of the branch's purpose, and could include
-an issue or bug number.
+branches." These are created from the long-lived `master` branch, and once
+completed, they will be merged back into `master` via a pull request. Branch
+names should start with your userid, and then be a brief description of the
+branch's purpose, and could include an issue or bug number.
 
 If it has been a while since you cloned the local repository, you may want to be
-sure your local `develop` branch is up to date with asgard/asgard's `develop`:
+sure your local `master` branch is up to date with asgard/asgard's `master`:
 
-1. (One time only) Be sure that you have your local repository configured to see
-   the upstream branches.
+1. Pull new changes from the upstream repository into your local repository.
 
-        $ git remote -v
-        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (fetch)
-        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (push)
-
-        $ git remote add upstream https://gitlab_id@code.ornl.gov/asgard/asgard.git
-
-        $ git remote -v
-        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (fetch)
-        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (push)
-        upstream    https://gitlab_id@code.ornl.gov/asgard/asgard (fetch)
-        upstream    https://gitlab_id@code.ornl.gov/asgard/asgard (push)
-
-2. (One time only) Configure your local 'develop' branch to track upstream.
-
-        $ git fetch upstream
-        remote: Counting objects: 75, done.
-        remote: Compressing objects: 100% (36/36), done.
-        remote: Total 75 (delta 38), reused 24 (delta 24), pack-reused 15
-        Unpacking objects: 100% (75/75), done.
-        From https://code.ornl.gov/asgard/asgard
-         * [new branch]      develop    -> upstream/develop
-         * [new branch]      master     -> upstream/master
-         * [new tag]         v3.0.0     -> v3.0.0
-
-        $ git branch -vv
-        * develop 81f7038 [origin/develop] Some current commit message from the logs
-
-        $ git branch develop -u upstream/develop
-        Branch develop set up to track remote branch develop from upstream.
-
-
-        $ git branch -vv
-        * develop 81f7038 [upstream/develop] Some current commit message from the logs
-
-    (If your git version doesn't support `git branch -u`, see the
-    [FAQ/Troubleshooting](#faqtroubleshooting) at the bottom of the page.)
-
-2. Pull new changes from the upstream repository into your local repository.
-
-        $ git checkout develop
+        $ git checkout master
         $ git pull
 
-3. To create a new branch from `develop`:
+2. To create a new branch from `master`:
 
-        $ git checkout develop
-        $ git checkout -b <feature_branch>
+        $ git checkout master
+        $ git checkout -b <uid>/<feature_branch>
 
 To see all of the branches in your local repository with some useful information
 about them, use
@@ -265,22 +211,7 @@ After you are confident that your branch passes all tests and follows the
 [Coding conventions in ASGarD](/dev/coding-conventions), you are ready to submit
 a pull request.
 
-Pull requests for branches in the main asgard/asgard repository will be
-rejected. Rather, branches should be pushed to a fork, and the pull request
-submitted from there. This is for a few reasons:
-
-1. It keeps the main repository cleaner while developers maintain
-   responsibility for branches that they want (or not) to keep.
-2. It is more consistent and easier for maintainers when all developers use
-   the same workflow process.
-3. Minimizing direct interactions (e.g. push/pull) with the main repository adds
-   some safety against mistakes.
-
-If you followed the steps above, your Gitlab asgard fork will be automatically
-set up as "origin" in your local git repository. ("origin" refers by default to
-the remote repository that the local repository was cloned from using `git clone`)
-
-1. Push your branch that has the new feature to your forked asgard repository
+1. Push your branch that has the new feature to the main asgard repository
    on Gitlab:
 
         $ git push -u origin <feature_branch>
@@ -339,44 +270,32 @@ will need to force push.
 
     $ git push -f
 
-### Synchronizing with develop _asgard/asgard_
+### Synchronizing with master _asgard/asgard_
 
-Once in a while, you will need to sync your branch with 'develop' from the
+Once in a while, you will need to sync your branch with 'master' from the
 original asgard/asgard repository. This can happen when:
 
 - Someone tells you that there are merge conflicts
 - Gitlab/CI/Jenkins tells you that your branch could not be automatically merged
-- You need some new change from 'develop' that was made/merged after you started
+- You need some new change from 'master' that was made/merged after you started
   your branch.
 
-Note that you shouldn't make a habit of merging 'develop' into your feature
+Note that you shouldn't make a habit of merging 'master' into your feature
 branch every time there is an update - only if you think it is necessary.
 Hopefully your feature branches don't last very long anyway, so this issue is
 mitigated.
 
 If you do need to update your feature branch for one of the reasons listed
-above, you simply need to merge 'develop' from upstream (asgard/asgard).
+above, you simply need to merge 'master' from upstream (asgard/asgard).
 
-1. Be sure that you have your local repository 'develop' branch configured to
-   pull from the upstream branches.
-
-        $ git remote -v
-        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (fetch)
-        origin  https://gitlab_id@code.ornl.gov/gitlab_id/asgard.git (push)
-        upstream    https://gitlab_id@code.ornl.gov/asgard/asgard (fetch)
-        upstream    https://gitlab_id@code.ornl.gov/asgard/asgard (push)
-
-    If you don't see the upstream configured, follow step 1 at
-    [Create a separate branch](#create-a-separate-branch)
-
-2. Pull new changes from the upstream 'develop' into your local feature branch.
+1. Pull new changes from the upstream 'master' into your local feature branch.
 
         $ git checkout <feature_branch>
-        $ git pull upstream develop
+        $ git pull upstream master
 
 ## Delete the branch
 
-Once the branch has been merged into the 'develop' branch asgard/asgard from
+Once the branch has been merged into the 'master' branch asgard/asgard from
 the pull request, you may now delete the branch from your local and/or forked
 Gitlab repositories. __The branch in your Gitlab fork will normally be deleted
 for you as part of the merge, but you will still need to delete it from your
