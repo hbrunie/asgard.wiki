@@ -37,6 +37,7 @@ For developers, when using issues remember to:
 
 ## Miscellaneous
 
+- [general notes about using git](/git/git-home)
 - [functional diagram of the pre-ASGarD code](/dev/pre-asgard)
 - [setting up code.ornl.gov Gitlab CI](/dev/gitlab-ci)
 - [installing and using clang-format](/dev/c++-formatting)

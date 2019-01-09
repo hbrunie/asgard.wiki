@@ -1,7 +1,27 @@
-Welcome to the ASGarD wiki!
+Welcome to the ASGarD User Guide!
 
-Among other things, you might find:
+This page contains a quickstart for building/running ASGarD. More details about
+multiple topics can be found in the following pages.
 
-- [ASGarD User Guide](/user-guide/user-guide-home)
-- [general notes about using git](/git/git-home)
-- [docs for developing on ASGarD](/dev/developer-home)
+- [method explanation](/method/method-home)
+- [developing on ASGarD](/dev/developer-home)
+
+# ASGarD Quickstart
+
+- Building ASGarD
+    - Requirements
+        - C++17
+        - CMake 3.13
+        - Tested compilers: clang, g++
+    - Options
+        - BLAS/Lapack
+        - NVIDIA GPU
+        - MPI
+    - Special builds
+        - Profiling
+        - Memory checking
+    - Confirming the build
+        - running tests
+- Running ASGarD
+    - Program options
+    - Custom PDEs
