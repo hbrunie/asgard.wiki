@@ -3,6 +3,7 @@ Welcome to the ASGarD User Guide!
 This page contains a quickstart for building/running ASGarD. More details about
 multiple topics can be found in the following pages.
 
+- [ASGarD user guide](/user-guide/user-guide-home)
 - [method explanation](/method/method-home)
 - [developing on ASGarD](/dev/developer-home)
 

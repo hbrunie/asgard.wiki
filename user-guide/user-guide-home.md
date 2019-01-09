@@ -1,0 +1,20 @@
+
+Welcome to the ASGarD User Guide
+
+- Building ASGarD
+    - Requirements
+        - C++17
+        - CMake 3.13
+        - Tested compilers: clang, g++
+    - Options
+        - BLAS/Lapack
+        - NVIDIA GPU
+        - MPI
+    - Special builds
+        - Profiling
+        - Memory checking
+    - Confirming the build
+        - running tests
+- Running ASGarD
+    - Program options
+    - Custom PDEs
