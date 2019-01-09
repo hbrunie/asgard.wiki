@@ -59,6 +59,8 @@ Some specific choices that we want to highlight for the ASGarD project:
     - difficult to combine with static polymorphism
     - vtable difficulty in some accelerator runtimes / disjoint memory spaces
 - prefer signed integers; do not use unsigned to represent non-negative quantities
+- use `extern template` and explicitly-instantiated templates to separate interface
+  and implementation, reduce recompilation and binary size
 
 # CMake
 
