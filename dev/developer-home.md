@@ -7,6 +7,11 @@ assumed to be familiar with the pages in this section of the wiki.
 This page is for developers who wish to contribute code to the main ASGarD codebase.
 It explains our process and expectations.
 
+## [Making tests for your code](/dev/making-tests)
+
+We require that all C++ code is unit tested, so here are some hints and
+guidelines about how to contribute tests along with your code.
+
 ## [ASGarD project coding standards and conventions](/dev/coding-standards)
 
 A quick summary of our coding standards and references to general materials
