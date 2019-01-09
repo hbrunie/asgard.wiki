@@ -61,55 +61,8 @@ Using `--global` is optional and places the supplied information into
 `~/.gitconfig`.  Git has _many_ useful optional settings, see `$ git --help
 config` for more details.
 
-    [user]
-        name = Firstname Lastname
-        email = email@domain.com
-
-    [core]
-        whitespace=fix,-indent-with-non-tab,trailing-space,cr-at-eol
-        pager = less -RMFX
-        excludesfile = /home/bob/.gitignore
-
-    [credential]
-       helper = cache --timeout=3600
-
-    [alias]
-        st = status
-        ci = commit
-        co = checkout
-        br = branch
-        logfiles = log --name-status
-        logdiff = log -p --stat
-        l = log --graph --decorate --oneline
-        la = log --graph --decorate --oneline --all
-        ls = ls-files
-
-    [push]
-        default = simple
-
-### Advanced git settings
-
-- You can see information about the current branch and state of a repository
-  directly in a Bash or Zsh prompt using "git prompt"
-  (https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).  It
-  only adds the git-related information to the prompt when the current directory
-  is part of a git repository. Instructions for BASH-family shells are included
-  in the script. This is the excerpt from my .zshrc that configures the prompt:
-
-        source ~/.git-prompt.sh
-        setopt prompt_subst
-
-        export GIT_PS1_SHOWDIRTYSTATE=true
-        export GIT_PS1_SHOWUNTRACKEDFILES=true
-        export GIT_PS1_SHOWUPSTREAM="auto"
-        export GIT_PS1_SHOWCOLORHINTS=true
-
-        PROMPT='$WHITE%m$CYAN:$CYAN%3~$YELLOW$(__git_ps1 "(%s)")$CYAN-| $NOCOLOR'
-
-    This configuration will cause the left side prompt to show the current
-    branch name, if there are untracked files in the repository, if there are
-    uncommitted changes in the repository, and whether the local branch is
-    behind or ahead of the remote tracking branch.
+For more useful git configuration hints, see this wiki's page on
+[git shortcuts and configuration](/git/shortcuts-and-configuration)
 
 ### Clone your copy of the ASGarD repo
 Cloning your ASGarD copy will download the code to your local machine so that
