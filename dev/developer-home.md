@@ -2,6 +2,11 @@ These are some pages to help developers get familiar with the workflow that is
 used in the ASGarD project; anyone who intends to contribute code to ASGarD is
 assumed to be familiar with the pages in this section of the wiki.
 
+## [Structural Overview of ASGarD](/dev/structure-overview)
+
+A short explanation of the layout of the ASGarD C++ code repository and how the
+code is generally structured.
+
 ## [Contributing code workflow](/dev/contributing-workflow)
 
 This page is for developers who wish to contribute code to the main ASGarD codebase.
