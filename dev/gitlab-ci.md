@@ -26,4 +26,5 @@ install cuda from runfile
 - test with `/usr/local/cuda/extras/demo_suite/bandwidthTest` (will fail if no passthrough setup yet)
 
 enable gpu passthrough for lxd (roughly following https://stgraber.org/2017/03/21/cuda-in-lxd/)
-- `lxc config device add container-name gpu gpu`
+- `lxc config device add container-name gpu gpu` for all gpus
+- `lxc config device add container-name gpu gpu id=0` to pick the first gpu
