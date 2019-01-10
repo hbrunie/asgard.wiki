@@ -13,6 +13,7 @@ from nvidia repo
 - `apt update`
 - `apt install cuda-demo-suite-10-0 --no-install-recommends`
 - if dpkg errors about overwriting libs, answer with `apt-get -o Dpkg::Options::="--force-overwrite" install --fix-broken`
+
 from ubuntu's graphics ppa
 - `add-apt-repository ppa:graphics-drivers/ppa`
 - `apt update`
