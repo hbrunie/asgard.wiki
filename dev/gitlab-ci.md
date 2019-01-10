@@ -19,4 +19,11 @@ from ubuntu's graphics ppa
 - `apt update`
 - `apt install nvidia-headless-410`
 
+install cuda from runfile
+- `wget https://developer.nvidia.com/compute/cuda/10.0/Prod/local_installers/cuda_10.0.130_410.48_linux`
+- `./cuda_10.0.130_410.48_linux`
+- yes to everything except driver install
+- test with `/usr/local/cuda/extras/demo_suite/bandwidthTest` (will fail if no passthrough setup yet)
+
 enable gpu passthrough for lxd (roughly following https://stgraber.org/2017/03/21/cuda-in-lxd/)
+- `lxc config device add container-name gpu gpu`
