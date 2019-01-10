@@ -9,5 +9,5 @@ install cuda inside lxc on fusiont5 (roughly following https://docs.nvidia.com/c
 - `dpkg -i cuda-repo-ubuntu1604_10.0.130-1_amd64.deb`
 - `apt-key adv --fetch-keys  https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/7fa2af80.pub`
 - `apt update`
-- `apt upgrade`
 - `apt install cuda-demo-suite-10-0 --no-install-recommends`
+- if dpkg errors about overwriting libs, answer with `apt-get -o Dpkg::Options::="--force-overwrite" install --fix-broken`
