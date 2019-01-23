@@ -5,7 +5,7 @@ base remains as correct, understandable, and pleasant to work with as possible.
 
 **We are constantly revising and updating these standards for the ASGarD
 project. If you have suggestions on how to improve them, please feel welcome to
-[open and issue](https://code.ornl.gov/asgard/asgard/issues/new)**
+[open an issue](https://code.ornl.gov/asgard/asgard/issues/new)**
 
 # C++
 
@@ -59,7 +59,7 @@ Some specific choices that we want to highlight for the ASGarD project:
     - difficult to combine with static polymorphism
     - vtable difficulty in some accelerator runtimes / disjoint memory spaces
 - prefer signed integers; do not use unsigned to represent non-negative quantities
-- use `extern template` and explicitly-instantiated templates to separate interface
+- use `extern template` and explicitly-instantiated templates whenever possible to separate interface
   and implementation, reduce recompilation and binary size
 
 # CMake
