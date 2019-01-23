@@ -27,11 +27,6 @@ about C++ and development best practices.
 All code in the ASGarD undergoes peer review. This summarizes the process and
 contains a checklist of things that reviewers should be looking for.
 
-## Forked repo workflows
-
-For an explanation of working in a forked git repo while keeping up to date
-with upstream work, see [this page about repo configuration variants](/developing/forked-repo-workflows)
-
 ## [A page for maintainers](/developing/for-maintainers)
 
 How to handle pull requests, make versioned releases, etc.
