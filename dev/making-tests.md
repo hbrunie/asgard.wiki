@@ -20,6 +20,9 @@ code reproduces the answers that we get from our prototyping Matlab
 implementation. These scripts go into `testing/scripts` and generate `.dat`
 files containing the golden data that are read directly by the unit tests.
 
+**(FIXME add explanation of auto-generated dat files, the directory structure,
+and artifact tracking)**
+
 So, as a general rule, if the values come from an independent formula (e.g.
 matrix multiplication), having the golden data hard-coded into the unit test is
 acceptable. Otherwise, we need an independent record (e.g. a runnable `.m`
