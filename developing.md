@@ -7,7 +7,7 @@ assumed to be familiar with the pages in this section of the wiki.
 A short explanation of the layout of the ASGarD C++ code repository and how the
 code is generally structured.
 
-## [Contributing code workflow](/developing/contributing-workflow)
+## [Contributing code](/developing/contributing-workflow)
 
 This page is for developers who wish to contribute code to the main ASGarD codebase.
 It explains our process and expectations.

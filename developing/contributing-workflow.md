@@ -1,6 +1,21 @@
 
 # Contributing code
 
+Here are some things to keep in mind when contributing code to ASGarD. Following
+the advice here will result in a much better experience for both you and the
+maintainers.
+
+1. We guarantee a PR review turnaround time according to the following formula:
+    `max # business days review turnaround = 2^(# lines in PR / 100)`
+2. Please feel free to open an issue or even a PR with the label `[WIP]` to
+   discuss your idea. Early feedback is your friend.
+3. Familiarize yourself with our [expectations](/development/coding-standards)
+   for contributed code.
+4. If you like, take a look at the
+   [code review checklist](/development/code-reviews) that we try to follow.
+
+# Workflow process
+
 We use the [gitflow model](/git/git-workflow) of development, but without forked
 repositories. This allows new code to undergo review and testing in an effort to
 increase quality and maintainability, a better release process.
@@ -8,9 +23,6 @@ increase quality and maintainability, a better release process.
 This simplified gitflow is also described as
 [gitlab flow](https://docs.gitlab.com/ee/workflow/gitlab_flow.html),
 where ASGarD also uses release branches.
-
-
-# Workflow process
 
 This section will first describe how to set up a git environment to use Gitlab
 for asgard development, and then how to use that environment to develop new

@@ -9,7 +9,7 @@ requests are expected to have some number of requested changes.
 
 # Code Review Checklist
 - [ ] Structure
-    - [ ] single logical feature; < 200 lines
+    - [ ] single logical feature
     - [ ] if it is a bugfix
         - [ ] specific test(s) are added that would have caught the bug
         - [ ] all potential locations/occurrences are fixed
