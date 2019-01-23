@@ -17,7 +17,7 @@ Here is an outline of the process:
 5. If required, maintainer tags project developer(s) to review and comment
 6. Submitter addresses comments from developer(s)
 7. At least one reviewer must mark the PR as "approved" on Gitlab, indicating
-   they have [reviewed the code](/dev/code-reviews).
+   they have [reviewed the code](/developing/code-reviews).
 7. Once developers, requested reviewers, and maintainers give '+1', thumbsup,
    okay, whatever, maintainer continues with merging the pull request into
    `develop`.
@@ -28,7 +28,7 @@ approval in by the same time (24hrs) of the next business day. This will help to
 keep discussion active. Once you are done reviewing, please mark the PR as
 approved in the Gitlab web interface.
 
-Please refer to our [code review checklist](/dev/code-reviews).
+Please refer to our [code review checklist](/developing/code-reviews).
 
 Note that most of these things should be handled by the PR submitter before
 others review the code in order to make their job easier.

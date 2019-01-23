@@ -32,7 +32,7 @@ asgard repository via a pull request.
 6. Push the changes in your branch to asgard/asgard : `git push -u origin <feature_branch>`.
 7. Submit your change to asgard/asgard by opening a pull request. After
    submitting the PR, the code is reviewed by the reviewers/maintainers
-   according to the [Code review checklist](/dev/code-reviews)
+   according to the [Code review checklist](/developing/code-reviews)
    Once the reviewers and PR author reach an agreement, the author asks a
    maintainer to merge the changes.
 8. After the PR is merged, delete the local branch `git branch -d <feature_branch>`
@@ -161,7 +161,7 @@ __([MGL] squash typos/bugfixes out of intermediate commits)__
 ## Create a pull request
 
 After you are confident that your branch passes all tests and follows the
-[Coding conventions in ASGarD](/dev/coding-conventions), you are ready to submit
+[Coding conventions in ASGarD](/developing/coding-conventions), you are ready to submit
 a pull request.
 
 1. Push your branch that has the new feature to the main asgard repository
