@@ -6,7 +6,8 @@ the advice here will result in a much better experience for both you and the
 maintainers.
 
 1. We guarantee a PR review turnaround time according to the following formula:
-    `max # business days review turnaround = 2^(# lines in PR / 100)`
+          
+        max # business days review turnaround = 2^(# lines in PR / 100)
 2. Please feel free to open an issue or even a PR with the label `[WIP]` to
    discuss your idea. Early feedback is your friend.
 3. Familiarize yourself with our [expectations](/development/coding-standards)
