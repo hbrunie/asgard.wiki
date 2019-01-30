@@ -83,6 +83,8 @@ you can make edits. This downloads the entire repository.
 
     $ git clone https://code.ornl.gov/asgard/asgard.git
 
+#### caching git username/password
+
 To avoid typing your username for remote git operations, you can modify the
 above command to add your Gitlab user ID before the URL:
 
