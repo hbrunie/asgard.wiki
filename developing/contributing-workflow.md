@@ -88,6 +88,9 @@ above command to add your Gitlab user ID before the URL:
 
     $ git clone https://gitlab_id@code.ornl.gov/asgard/asgard.git
 
+Also, refer to [this page](/git/git-credentials) for some strategies for not
+having to type your password for remote git operations.
+
 At this point, your git-asgard development environment should be set up and
 ready for day-to-day development activities.
 
