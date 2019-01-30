@@ -20,9 +20,8 @@ Some specific choices that we want to highlight for the ASGarD project:
 
 - naming conventions
     - names are as descriptive as possible
-    - `snake_case` or `Snake_case` and not `camelCase` or `CamelCase`
-    - class names start with uppercase
-    - variables, (including object instances) and class members start with lowercase
+    - `snake_case` and not `camelCase` or `CamelCase`
+    - class names, variables, (including object instances) and class members start with lowercase
     - compile-time constants, including template parameters are `ALL_CAPS`
     - private members begin with a single underscore e.g. `int _data_member`
 - hygiene
