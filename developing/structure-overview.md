@@ -1,9 +1,9 @@
 
 # Repository layout
 
-- contrib
-- src
-- testing
+- `contrib` holds third party libraries required by the project. These include things like Catch2, Clara, and a locally-built BLAS/Lapack if requested by the user at configure time.
+- `src` holds all of the component file triads, as well as the `main.cpp` that contains `main()` for the ASGarD binary.
+- `testing` contains support files for code testing, including the data files holding golden values for comparison, the matlab scripts to generate the golden values, and any global auxiliary functions needed for testing.
 
 # Component-based structure
 
