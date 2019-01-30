@@ -44,5 +44,5 @@ For developers, when using issues remember to:
 
 - [general notes about using git](/git)
 - [functional diagram of the pre-ASGarD code](/developing/pre-asgard)
-- [setting up code.ornl.gov Gitlab CI](/developing/gitlab-ci)
 - [installing and using clang-format](/developing/c++-formatting)
+- [setting up code.ornl.gov Gitlab CI (nothing to see here)](/developing/gitlab-ci)
