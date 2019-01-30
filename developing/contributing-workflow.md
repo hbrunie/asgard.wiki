@@ -39,7 +39,7 @@ asgard repository via a pull request.
 
 1. [Open an Issue](https://code.ornl.gov/asgard/asgard/issues/new) with the
    `code` label before starting work. Describe the proposed changes.
-4. Create a new branch from 'master' for your bugfix, feature, or enhancement,
+4. Create a new branch from 'develop' for your bugfix, feature, or enhancement,
    and checkout this new branch: `git checkout -b <uid>/<feature_branch>`
 5. Commit your changes: `git commit` (be sure your [environment is correctly configured for committing](#basic-git-settings))
 6. Push the changes in your branch to asgard/asgard : `git push -u origin <feature_branch>`.
@@ -94,22 +94,22 @@ ready for day-to-day development activities.
 ## Create a separate branch
 
 All development in ASGarD should take place in "topic branches" or "feature
-branches." These are created from the long-lived `master` branch, and once
-completed, they will be merged back into `master` via a pull request. Branch
+branches." These are created from the long-lived `develop` branch, and once
+completed, they will be merged back into `develop` via a pull request. Branch
 names should start with your userid, and then be a brief description of the
 branch's purpose, and could include an issue or bug number.
 
 If it has been a while since you cloned the local repository, you may want to be
-sure your local `master` branch is up to date with asgard/asgard's `master`:
+sure your local `develop` branch is up to date with asgard/asgard's `develop`:
 
 1. Pull new changes from the upstream repository into your local repository.
 
-        $ git checkout master
+        $ git checkout develop
         $ git pull
 
-2. To create a new branch from `master`:
+2. To create a new branch from `develop`:
 
-        $ git checkout master
+        $ git checkout develop
         $ git checkout -b <uid>/<feature_branch>
 
 To see all of the branches in your local repository with some useful information
@@ -236,32 +236,32 @@ will need to force push.
 
     $ git push -f
 
-### Synchronizing with master _asgard/asgard_
+### Synchronizing with develop _asgard/asgard_
 
-Once in a while, you will need to sync your branch with 'master' from the
+Once in a while, you will need to sync your branch with 'develop' from the
 original asgard/asgard repository. This can happen when:
 
 - Someone tells you that there are merge conflicts
 - Gitlab/CI/Jenkins tells you that your branch could not be automatically merged
-- You need some new change from 'master' that was made/merged after you started
+- You need some new change from 'develop' that was made/merged after you started
   your branch.
 
-Note that you shouldn't make a habit of merging 'master' into your feature
+Note that you shouldn't make a habit of merging 'develop' into your feature
 branch every time there is an update - only if you think it is necessary.
 Hopefully your feature branches don't last very long anyway, so this issue is
 mitigated.
 
 If you do need to update your feature branch for one of the reasons listed
-above, you simply need to merge 'master' from upstream (asgard/asgard).
+above, you simply need to merge 'develop' from upstream (asgard/asgard).
 
-1. Pull new changes from the upstream 'master' into your local feature branch.
+1. Pull new changes from the upstream 'develop' into your local feature branch.
 
         $ git checkout <feature_branch>
-        $ git pull upstream master
+        $ git pull upstream develop
 
 ## Delete the branch
 
-Once the branch has been merged into the 'master' branch asgard/asgard from
+Once the branch has been merged into the 'develop' branch asgard/asgard from
 the pull request, you may now delete the branch from your local and/or forked
 Gitlab repositories. __The branch in your Gitlab fork will normally be deleted
 for you as part of the merge, but you will still need to delete it from your
