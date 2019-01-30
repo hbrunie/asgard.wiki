@@ -7,17 +7,36 @@
 
 # Component-based structure
 
-- adding to cmake
-    - ordering and location
-    - private/public/interface
+Having components makes adding new code to the CMake system fairly straightforward. There is a list of all components defined via `set (components ...`, which among other things allows the source files to be added and the tests to be built, all automatically.
+
+To add a new component:
+1. add the component name (the *.cpp/*.hpp/*_tests.cpp root) to the component list, in alphabetical order.
+2. add a `target_link_libraries` entry for the component (again, alphabetically), defining its private/public/interface relations to other components.
+3. if the component is directly used by the `main.cpp` file, then add the component name to the link list defined by `set (main_app_link_deps ...)`
 
 ## component.hpp header files
 
+The interface of the component, included exported template specializations via `extern template`.
+
+- first line is `#pragma once`
+
+- The component header should only `#include` what is needed to define the interface. The implementation (`.cpp`) file will take care of its own `#includes`.
+
+- any necessary `extern template` declarations come at the very bottom of the header.
+
 ## component.cpp files
 
-- first include is always the component's own header
+The internal implementation of the component, including any explicitly instantiated templates that are needed.
+
+- first line is always the `#include` for the component's own header, followed by a blank line (so that clang-format does not reorder into the list of the remaining `#include`s)
+
+- remaining `#include`s are listed together with no blank lines, and clang-format will reorder them as necessary.
+
+- any necessary explicit template instantiations come at the very bottom of the file.
 
 ## component_tests.cpp files
+
+Holds all (and only) unit tests of the component contained in Catch `TEST_CASE(){}` blocks.
 
 # Structural overview
 
