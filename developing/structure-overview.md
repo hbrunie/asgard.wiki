@@ -15,4 +15,9 @@
 
 ## component.cpp files
 
+- first include is always the component's own header
+
 ## component_tests.cpp files
+
+# Structural overview
+
