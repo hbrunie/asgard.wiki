@@ -10,7 +10,7 @@
 Having components makes adding new code to the CMake system fairly straightforward. There is a list of all components defined via `set (components ...`, which among other things allows the source files to be added and the tests to be built, all automatically.
 
 To add a new component:
-1. ensure that the component named "foo" consists of three files in the top-level of the `src/` directory named `foo.hpp`, `foo.cpp`, and `foo_tests.cpp`.
+1. ensure that the component named "foo" consists of exactly three files in the top-level of the `src/` directory named `foo.hpp`, `foo.cpp`, and `foo_tests.cpp`.
 2. add the component name to the component list, in alphabetical order.
 3. add a `target_link_libraries` entry for the component (again, alphabetically), defining its private/public/interface relations to other components.
 4. if the component is directly used by the `main.cpp` file, then add the component name to the link list defined by `set (main_app_link_deps ...)`
