@@ -21,3 +21,4 @@
 
 # Structural overview
 
+![asgard structural overview](/developing/images/asgard_structure.png)
