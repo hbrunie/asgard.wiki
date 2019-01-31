@@ -222,10 +222,6 @@ See also [GitHub's "How to write the perfect pull request"](https://github.com/b
 
 It is also recommended that you request the appropriate reviewer(s) that will
 have some prior expertise about the changes being added by the pull request.
-e.g. If you modify the optimizer code, currently Eric Neuscamman should be
-included in the discussion. The reviewers for day-to-day reviews are Mark
-Dewing, Graham Lopez, and Paul Kent. Larger, more complex and more delicate
-proposed changes will be reviewed by additional reviewers.
 
 ### Updating pull requests
 It is very common to need to make changes to the code after the pull request has
