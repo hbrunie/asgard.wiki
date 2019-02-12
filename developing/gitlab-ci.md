@@ -6,6 +6,8 @@ CI is being handled manually by MR approvers/mergers. Gitlab will gain the capab
 
 # working notes
 
+can try a simpler LXC approach: http://slightlybetter.eu/category/devops/lxc/
+
 install cuda inside lxc on fusiont5 (roughly following https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#ubuntu-installation)
 
 from nvidia repo
