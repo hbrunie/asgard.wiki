@@ -143,6 +143,10 @@ for more details.
   the potential changes (may not work in a script)
 - `clang-format file.cpp | diff file.cpp -` (alternate) to see the potential changes
 
+to only check and report if a failure over a group of files, e.g. within a CI
+script:
+- `for bob in $(ls src/*) ; do diff ${bob} <(clang-format ${bob}) || exit ; done`
+
 # use clang-format within Vim
 
 ## configure Vim for use with clang-format

@@ -3,6 +3,43 @@
 CI is being handled manually by MR approvers/mergers. Gitlab will gain the capability to CI un-merged code from forks in Q1/Q2 of next year.
 - Right now, CI runners must run from the forked repos, not from asgard/asgard. See [Pipelines for Merge Requests issue 23902](https://gitlab.com/gitlab-org/gitlab-ce/issues/23902)
 
+# set up the LXC container to hold the runner
+
+1. update the packages: `apt update`
+2. install with `apt install lxd lxd-client`
+3. configure with `sudo lxd init`
+4. join the group: `newgrp lxd`
+5. create container with `lxc launch ubuntu:18.04 asgard-ci`
+6. confirm it is there `lxc list`
+
+Reference: [LXD getting started - CLI](https://linuxcontainers.org/lxd/getting-started-cli/)
+
+# install the gitlab runner
+
+1. enter the container: `lxc exec asgard-ci -- sudo --login --user ubuntu`
+2. update the container: `apt update`
+3. install the runner: `apt install gitlab-runner`
+4. install other needed components: `apt install cmake clang-format gcc g++ gfortran`
+
+Reference: [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
+
+# register the gitlab runner
+
+1. within the container: `sudo gitlab-runner register`
+2. follow the prompts
+    - use "https://code.ornl.gov/" for the url
+    - get the token from the gitlab web UI
+    - make it specific to the project
+    - shell executor type
+
+Reference: [Registering Runners](https://docs.gitlab.com/runner/register/index.html)
+
+# use the runner
+
+References
+- [Shell executor runners](https://docs.gitlab.com/runner/executors/shell.html)
+- [Pipelines for merge requests](https://docs.gitlab.com/ee/ci/merge_request_pipelines/index.html)
+- [Configuration of your jobs with .gitlab-ci.yml](https://docs.gitlab.com/ee/ci/yaml/)
 
 # working notes
 
