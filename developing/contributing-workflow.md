@@ -10,10 +10,10 @@ maintainers.
         max # business days review turnaround = 2^(# lines in PR / 100)
 2. Please feel free to open an issue or even a PR with the label `[WIP]` to
    discuss your idea. Early feedback is your friend.
-3. Familiarize yourself with our [expectations](/development/coding-standards)
+3. Familiarize yourself with our [expectations](/developing/coding-standards)
    for contributed code.
 4. If you like, take a look at the
-   [code review checklist](/development/code-reviews) that we try to follow.
+   [code review checklist](/developing/code-reviews) that we try to follow.
 
 # Workflow process
 
