@@ -23,7 +23,7 @@ Table of Contents
 - [Best Practices](/git/best-practices)
 - [Confusion](/git/confusion)
 - [Shortcuts and Configuration](/git/shortcuts-and-configuration)
-- [git Workflows](/git/git-workflows)
+- [git Workflows](/git/git-workflow)
 - [Repo Histories](/git/repo-histories)
 - [Resources](/git/resources)
 - [Unsorted](/git/unsorted-git)
