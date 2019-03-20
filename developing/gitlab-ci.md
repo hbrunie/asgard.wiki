@@ -19,7 +19,7 @@ Reference: [LXD getting started - CLI](https://linuxcontainers.org/lxd/getting-s
 1. enter the container: `lxc exec asgard-ci -- sudo --login --user ubuntu`
 2. update the container: `apt update`
 3. install the runner: `apt install gitlab-runner`
-4. install other needed components: `apt install cmake clang-format gcc g++ gfortran`
+4. install other needed components: `apt install cmake clang-format gcc g++ gfortran clang-7`
 
 Reference: [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
 
