@@ -46,3 +46,4 @@ For developers, when using issues remember to:
 - [functional diagram of the pre-ASGarD code](/developing/pre-asgard)
 - [installing and using clang-format](/developing/c++-formatting)
 - [setting up code.ornl.gov Gitlab CI (nothing to see here)](/developing/gitlab-ci)
+- [view semantics for vectors/matrices](/developing/view-semantics)
