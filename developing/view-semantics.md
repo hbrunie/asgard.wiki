@@ -10,8 +10,8 @@ any P elements themselves
 2. They can only exist during their corresponding owner fk::vector's lifetime.
 The program will terminate with an error if an owner is destroyed while views
 still exist.
-3. They can only be created from an existing owning fk::vector or an existing
-view fk::vector (or fk::matrix, in the future)
+3. They can only be created from an existing owning fk::vector/matrix or an existing
+view fk::vector/matrix
 4. Owners and views can be arbitrarily interchanged as operands to all
 operations supported by owners, and when an fk::vector is returned, it is
 owning.
