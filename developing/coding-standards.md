@@ -34,6 +34,7 @@ Some specific choices that we want to highlight for the ASGarD project:
       deeply into owning types as possible)
     - use `auto` when appropriate, but not at the expense of understandability
     - avoid use of ifdefs especially, and preprocessor macros in general
+    - minimize use of `.data()` and obtaining unprotected access to memory
 - structure
     - source files are defined as components
         - logical unit of functionality
