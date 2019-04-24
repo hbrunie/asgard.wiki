@@ -21,6 +21,7 @@ requests are expected to have some number of requested changes.
     - [ ] all return values are checked and handled
 - [ ] Testing
     - [ ] all code paths are tested
+    - [ ] test golden values are independently produced (and automated)
 - [ ] Readability
     - [ ] self-documenting code: descriptive variable/function/class names, etc.
     - [ ] clang-formatted
