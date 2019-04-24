@@ -7,6 +7,10 @@ assumed to be familiar with the pages in this section of the wiki.
 A short explanation of the layout of the ASGarD C++ code repository and how the
 code is generally structured.
 
+#### More details about the code
+
+- [view semantics for vectors/matrices](/developing/view-semantics)
+
 ## [Contributing code](/developing/contributing-workflow)
 
 This page is for developers who wish to contribute code to the main ASGarD codebase.
@@ -46,4 +50,3 @@ For developers, when using issues remember to:
 - [functional diagram of the pre-ASGarD code](/developing/pre-asgard)
 - [installing and using clang-format](/developing/c++-formatting)
 - [setting up code.ornl.gov Gitlab CI (nothing to see here)](/developing/gitlab-ci)
-- [view semantics for vectors/matrices](/developing/view-semantics)
