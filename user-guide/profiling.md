@@ -136,6 +136,10 @@ Now, in a Chrome browser, navigate to `chrome:///tracing` and load the `asgard-t
 
 #### `cmake .. -DASGARD_PROFILE_GPERF=1`
 
+## Linux perf
+
+#### `cmake .. -DASGARD_PROFILE_PERF=1`
+
 ## Valgrind
 
 #### `cmake .. -DASGARD_PROFILE_VALGRIND=1`
