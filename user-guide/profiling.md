@@ -45,6 +45,18 @@ The graph can be trimmed of smaller contributors using some options to `gprof2do
 
 In addition to the [LLVM XRay documentation](https://llvm.org/docs/XRay.html), there is also a ["Debugging with XRay" page](https://llvm.org/docs/XRayExample.html) that explains some of the options/features.
 
+To get a trace of the entire application with every function that has at least 200 instructions:
+
+1. Build and link the code with `-fxray-instrument`. This is done for you during the make process with the `-DASGARD_PROFILE_XRAY=1` option is used.
+2. Run the executable to be profiled with
+
+   `$ XRAY_OPTIONS=\"patch_premain=true xray_mode=xray-basic verbosity=1\" ./asgard -p continuity_6 -l 8 -d 3`
+   
+   This produces a uniquely-hashed `xray-log.asgard.[hash]` file with the profile data.
+3. Process the output using `llvm-xray`
+
+   `$ llvm-xray account xray-log.asgard.[hash] -sort=sum -sortorder=dsc -instr_map ./asgard`
+
 ### controlling what XRay instruments
 
 Mainly quoting/following the docs listed above:
