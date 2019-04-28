@@ -4,7 +4,7 @@ Each method will be explained in its own section below.
 
 ## GNU gprof
 
-#### `cmake .. -DCMAKE_CXX_COMPILER=g++ -DASGARD_PROFILE_GRPOF=1`**
+#### `cmake .. -DCMAKE_CXX_COMPILER=g++ -DASGARD_PROFILE_GRPOF=1`
 
 [GNU gprof]() is a sampling-based profiler that is widely available on many
 systems, usually coming as part of binutils. It depends on the GCC compiler.
