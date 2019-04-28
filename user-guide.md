@@ -11,7 +11,7 @@ Welcome to the ASGarD User Guide
         - NVIDIA GPU
         - MPI
     - Special builds
-        - Profiling
+        - [Profiling](/user-guide/profiling)
         - Memory checking
     - Confirming the build
         - running tests
