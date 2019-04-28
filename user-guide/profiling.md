@@ -69,13 +69,15 @@ We can also specify which functions to include/exclude via an external file. Aga
 Attributes can be imbued through the use of special case files instead of adding them to the original source files. You can use this to mark certain functions and classes to be never, always, or instrumented with first-argument logging from a file. The file’s format is described below:
 
 ```
-# Comments are supported
+# always instrument functions that match the following filters
 [always]
 fun:always_instrument
 fun:log_arg1=arg1 # Log the first argument for the function
 
-[never]
+# never instrument functions that match the following filters
+[never] 
 fun:never_instrument
+fun:__cxx_*
 ```
 
 These files can be provided through the -fxray-attr-list= flag to clang. You may have multiple files loaded through multiple instances of the flag.
