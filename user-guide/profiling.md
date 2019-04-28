@@ -2,7 +2,7 @@
 ASGarD has a built-in build support for a few different methods of profiling.
 Each method will be explained in its own section below.
 
-## GNU gprof
+## GNU gprof   -DASGARD_PROFILE_GRPOF=1
 
 [GNU gprof]() is a sampling-based profiler that is widely available on many
 systems, usually coming as part of binutils. It depends on the GCC compiler.
@@ -35,7 +35,7 @@ The graph can be trimmed of smaller contributors using some options to `gprof2do
 
 `$ gprof asgard gmon.out | ../contrib/gprof2dot/bin/gprof2dot.py -n 2 -e 1 | ../contrib/graphviz/bin/dot -Tpdf -o asgard-profile.pdf`
 
-## LLVM XRay
+## LLVM XRay   -DASGARD_PROFILE_XRAY=1
 
 [LLVM XRay](https://llvm.org/docs/XRay.html) is a profiling tool from LLVM which uses the compiler's internal AST to automatically instrument the code to enable tracing support. This is like putting start/stop timers around the code's functions, as opposed getting the timings via samples like in the case of GNU gprof, for example.
 
@@ -114,6 +114,9 @@ llvm-xray convert -symbolize -instr_map=./asgard -output-format=trace_event xray
 ```
 
 Now, in a Chrome browser, navigate to `chrome:///tracing` and load the `asgard-trace.txt.gz` produced above.
-## gperftools
 
-## Valgrind
+
+## gperftools   -DASGARD_PROFILE_GPERF=1
+
+
+## Valgrind    -DASGARD_PROFILE_VALGRIND=1
