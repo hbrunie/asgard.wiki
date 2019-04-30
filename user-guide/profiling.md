@@ -178,8 +178,8 @@ Now, in a Chrome browser, navigate to `chrome:///tracing` and load the
 
 [gperftools](https://github.com/gperftools/gperftools) used to be "Google
 Performance Tools", and includes tcmalloc, a heap profiler, and a cpu profiler.
-For now, we are only going into the CPU profiling functionality.
 
+### CPU profiling
 For a quick-start on the CPU profiling, as per [the documentation](https://github.com/gperftools/gperftools), we need to:
 
 1. Install the gperftools package. This is done for you when you use the
@@ -197,6 +197,12 @@ For a quick-start on the CPU profiling, as per [the documentation](https://githu
     $ pprof <path/to/binary> /tmp/prof.out      # -pg-like text output
     $ pprof --gv <path/to/binary> /tmp/prof.out # really cool graphical output
     ```
+
+There is much more control available over the CPU profiling. Again, check out [the docs](https://github.com/gperftools/gperftools).
+
+### Heap profiling
+
+Todo :-(
 
 ## Linux perf
 
