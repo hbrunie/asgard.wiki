@@ -202,12 +202,18 @@ There is much more control available over the CPU profiling. Again, check out [t
 
 ### Heap profiling
 
-Todo :-(
+No docs here yet. :-(
+
+Refer to [gperftools docs](https://github.com/gperftools/gperftools) for now.
 
 ## Linux perf
 
 #### `cmake .. -DASGARD_PROFILE_PERF=1`
 
+Not implemented yet :-(
+
 ## Valgrind
 
 #### `cmake .. -DASGARD_PROFILE_VALGRIND=1`
+
+Not implemented yet :-(
