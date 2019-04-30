@@ -29,11 +29,14 @@ using the main `asgard` executable:
    `$ gprof asgard gmon.out > [output-file.txt]`
 
 ### graphical, weighted call-graph from gprof
-We can produce a weighted call graph using `gprof2dot`. This is a python script that depends on `dot` from graphviz. Both are automatically installed into the `contrib` directory if not already found.
+We can produce a weighted call graph using `gprof2dot`. This is a python script
+that depends on `dot` from graphviz. Both are automatically installed into the
+`contrib` directory if not already found.
 
 `$ gprof asgard gmon.out | ../contrib/gprof2dot/bin/gprof2dot.py | ../contrib/graphviz/bin/dot -Tpdf -o asgard-profile.pdf`
 
-The graph can be trimmed of smaller contributors using some options to `gprof2dot.py`:
+The graph can be trimmed of smaller contributors using some options to
+`gprof2dot.py`:
 
 `$ gprof asgard gmon.out | ../contrib/gprof2dot/bin/gprof2dot.py -n 2 -e 1 | ../contrib/graphviz/bin/dot -Tpdf -o asgard-profile.pdf`
 
@@ -41,18 +44,28 @@ The graph can be trimmed of smaller contributors using some options to `gprof2do
 
 #### `cmake .. -DCMAKE_CXX_COMPILER=clang++ -DASGARD_PROFILE_XRAY=1`
 
-[LLVM XRay](https://llvm.org/docs/XRay.html) is a profiling tool from LLVM which uses the compiler's internal AST to automatically instrument the code to enable tracing support. This is like putting start/stop timers around the code's functions, as opposed getting the timings via samples like in the case of GNU gprof, for example.
+[LLVM XRay](https://llvm.org/docs/XRay.html) is a profiling tool from LLVM which
+uses the compiler's internal AST to automatically instrument the code to enable
+tracing support. This is like putting start/stop timers around the code's
+functions, as opposed getting the timings via samples like in the case of GNU
+gprof, for example.
 
-In addition to the [LLVM XRay documentation](https://llvm.org/docs/XRay.html), there is also a ["Debugging with XRay" page](https://llvm.org/docs/XRayExample.html) that explains some of the options/features.
+In addition to the [LLVM XRay documentation](https://llvm.org/docs/XRay.html),
+there is also a ["Debugging with XRay"
+page](https://llvm.org/docs/XRayExample.html) that explains some of the
+options/features.
 
-To get a trace of the entire application with every function that has at least 200 instructions:
+To get a trace of the entire application with every function that has at least
+200 instructions:
 
-1. Build and link the code with `-fxray-instrument`. This is done for you during the make process with the `-DASGARD_PROFILE_XRAY=1` option is used.
+1. Build and link the code with `-fxray-instrument`. This is done for you during
+   the make process with the `-DASGARD_PROFILE_XRAY=1` option is used.
 2. Run the executable to be profiled with
 
    `$ XRAY_OPTIONS=\"patch_premain=true xray_mode=xray-basic verbosity=1\" ./asgard -p continuity_6 -l 8 -d 3`
-   
-   This produces a uniquely-hashed `xray-log.asgard.[hash]` file with the profile data.
+
+   This produces a uniquely-hashed `xray-log.asgard.[hash]` file with the
+   profile data.
 3. Process the output using `llvm-xray`
 
    `$ llvm-xray account xray-log.asgard.[hash] -sort=sum -sortorder=dsc -instr_map ./asgard`
@@ -62,13 +75,17 @@ To get a trace of the entire application with every function that has at least 2
 Mainly quoting/following the docs listed above:
 
 >>>
-By default, functions that have at least 200 instructions will get XRay instrumentation points. You can tweak that number through the -fxray-instruction-threshold= flag:
+By default, functions that have at least 200 instructions will get XRay
+instrumentation points. You can tweak that number through the
+-fxray-instruction-threshold= flag:
 
 ```
 clang -fxray-instrument -fxray-instruction-threshold=1 ...
 ```
 
-You can also specifically instrument functions in your binary to either always or never be instrumented using source-level attributes. You can do it using the GCC-style attributes or C++11-style attributes.
+You can also specifically instrument functions in your binary to either always
+or never be instrumented using source-level attributes. You can do it using the
+GCC-style attributes or C++11-style attributes.
 
 ```
 [[clang::xray_always_instrument]] void always_instrumented();
@@ -79,10 +96,14 @@ void alt_never_instrumented() __attribute__((xray_never_instrument));
 ```
 >>>
 
-We can also specify which functions to include/exclude via an external file. Again, from the docs:
+We can also specify which functions to include/exclude via an external file.
+Again, from the docs:
 
 >>>
-Attributes can be imbued through the use of special case files instead of adding them to the original source files. You can use this to mark certain functions and classes to be never, always, or instrumented with first-argument logging from a file. The file’s format is described below:
+Attributes can be imbued through the use of special case files instead of adding
+them to the original source files. You can use this to mark certain functions
+and classes to be never, always, or instrumented with first-argument logging
+from a file. The file’s format is described below:
 
 ```
 # always instrument functions that match the following filters
@@ -96,29 +117,47 @@ fun:never_instrument
 fun:__cxx_*
 ```
 
-These files can be provided through the -fxray-attr-list= flag to clang. You may have multiple files loaded through multiple instances of the flag.
+These files can be provided through the -fxray-attr-list= flag to clang. You may
+have multiple files loaded through multiple instances of the flag.
 >>>
 
 ### visualizing the data
 
-Although the output from XRay is human-readable and usable as-is, sometimes we want to see pictures.
-As of this writing, there are a couple of ways mentioned in the docs of visualizing the output data. Refer to them for more details, but here are a couple of simple examples.
+Although the output from XRay is human-readable and usable as-is, sometimes we
+want to see pictures.
+
+As of this writing, there are a couple of ways mentioned in the docs of
+visualizing the output data. Refer to them for more details, but here are a
+couple of simple examples.
 
 #### FlameGraph
 
-This is a small utility to generate a flamegraph of the output. From the [utility author's page](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
+This is a small utility to generate a flamegraph of the output. From the
+[utility author's page](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
 
 >>>
 - Each box represents a function in the stack (a "stack frame").
-- The y-axis shows stack depth (number of frames on the stack). The top box shows the function that was on-CPU. Everything beneath that is ancestry. The function beneath a function is its parent, just like the stack traces shown earlier. (Some flame graph implementations prefer to invert the order and use an "icicle layout", so flames look upside down.)
-- The x-axis spans the sample population. It does not show the passing of time from left to right, as most graphs do. The left to right ordering has no meaning (it's sorted alphabetically to maximize frame merging).
-- The width of the box shows the total time it was on-CPU or part of an ancestry that was on-CPU (based on sample count). Functions with wide boxes may consume more CPU per execution than those with narrow boxes, or, they may simply be called more often. The call count is not shown (or known via sampling).
-- The sample count can exceed elapsed time if multiple threads were running and sampled concurrently.
+- The y-axis shows stack depth (number of frames on the stack). The top box
+  shows the function that was on-CPU. Everything beneath that is ancestry. The
+  function beneath a function is its parent, just like the stack traces shown
+  earlier. (Some flame graph implementations prefer to invert the order and use
+  an "icicle layout", so flames look upside down.)
+- The x-axis spans the sample population. It does not show the passing of time
+  from left to right, as most graphs do. The left to right ordering has no
+  meaning (it's sorted alphabetically to maximize frame merging).
+- The width of the box shows the total time it was on-CPU or part of an ancestry
+  that was on-CPU (based on sample count). Functions with wide boxes may consume
+  more CPU per execution than those with narrow boxes, or, they may simply be
+  called more often. The call count is not shown (or known via sampling).
+- The sample count can exceed elapsed time if multiple threads were running and
+  sampled concurrently.
 >>>
 
-Note that XRay is still giving instrumented trace output, not sampling, but the comments about time aggregation apply nonetheless.
+Note that XRay is still giving instrumented trace output, not sampling, but the
+comments about time aggregation apply nonetheless.
 
-To have the LLVM XRay tool output the necessary data in the format the tool wants to see, do something like the following:
+To have the LLVM XRay tool output the necessary data in the format the tool
+wants to see, do something like the following:
 ```
 $llvm-xray stack xray-log.asgard.[hash] -instr_map ./asgard -stack-format=flame -aggregation-type=time -all-stacks | ../contrib/FlameGraph/flamegraph.pl > flamegraph.svg
 ```
@@ -129,12 +168,35 @@ $llvm-xray stack xray-log.asgard.[hash] -instr_map ./asgard -stack-format=flame 
 llvm-xray convert -symbolize -instr_map=./asgard -output-format=trace_event xray-log.asgard.[hash] | gzip > asgard-trace.txt.gz
 ```
 
-Now, in a Chrome browser, navigate to `chrome:///tracing` and load the `asgard-trace.txt.gz` produced above.
+Now, in a Chrome browser, navigate to `chrome:///tracing` and load the
+`asgard-trace.txt.gz` produced above.
 
 
 ## gperftools
 
 #### `cmake .. -DASGARD_PROFILE_GPERF=1`
+
+[gperftools](https://github.com/gperftools/gperftools) used to be "Google
+Performance Tools", and includes tcmalloc, a heap profiler, and a cpu profiler.
+For now, we are only going into the CPU profiling functionality.
+
+For a quick-start on the CPU profiling, as per [the documentation](https://github.com/gperftools/gperftools), we need to:
+
+1. Install the gperftools package. This is done for you when you use the
+   `-DASGARD_PROFILE_GPERF=` cmake options.
+2. Link your executable with `-lprofiler`. This is also done for you with the
+   cmake option from step 1.
+3. Run your executable with the CPUPROFILE environment var set:
+
+    ```
+    $ CPUPROFILE=/tmp/prof.out <path/to/binary> [binary args]
+    ```
+4. Run pprof to analyze the CPU usage
+
+    ```
+    $ pprof <path/to/binary> /tmp/prof.out      # -pg-like text output
+    $ pprof --gv <path/to/binary> /tmp/prof.out # really cool graphical output
+    ```
 
 ## Linux perf
 
