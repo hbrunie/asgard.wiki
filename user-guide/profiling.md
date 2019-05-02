@@ -38,7 +38,7 @@ that depends on `dot` from graphviz. Both are automatically installed into the
 The graph can be trimmed of smaller contributors using some options to
 `gprof2dot.py`:
 
-`$ gprof asgard gmon.out | ../contrib/gprof2dot/bin/gprof2dot.py -n 2 -e 1 | ../contrib/graphviz/bin/dot -Tpdf -o asgard-profile.pdf`
+`$ gprof asgard gmon.out | ../contrib/gprof2dot/bin/gprof2dot.py -n 2 -e 1 -w | ../contrib/graphviz/bin/dot -Tpdf -o asgard-profile.pdf`
 
 ## LLVM XRay
 
