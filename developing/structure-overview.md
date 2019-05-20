@@ -52,3 +52,9 @@ To add a new component:
 # Structural overview
 
 ![asgard structural overview](/developing/images/asgard_structure.png)
+
+generated with:
+```
+$ cmake .. --graphviz=struct.dot
+$ dot -Tpng struct.dot.asgard -o asgard_structure.png
+```
