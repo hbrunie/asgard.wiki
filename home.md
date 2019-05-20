@@ -18,11 +18,10 @@ multiple topics can be found in the following pages.
         - BLAS/Lapack
         - NVIDIA GPU
         - MPI
-    - Special builds
-        - [Profiling](/user-guide/profiling)
-        - Memory checking
     - Confirming the build
         - running tests
+    - Special builds
+        - [Profiling and memory checking](/user-guide/profiling)
 - Running ASGarD
     - Program options
     - Custom PDEs
