@@ -174,7 +174,7 @@ Now, in a Chrome browser, navigate to `chrome:///tracing` and load the
 
 ## gperftools
 
-#### `cmake .. -DASGARD_PROFILE_GPERF=1`
+#### `cmake .. -DASGARD_PROFILE_GPERF_CPU=1`
 
 [gperftools](https://github.com/gperftools/gperftools) used to be "Google
 Performance Tools", and includes tcmalloc, a heap profiler, and a cpu profiler.
@@ -202,18 +202,95 @@ There is much more control available over the CPU profiling. Again, check out [t
 
 ### Heap profiling
 
-No docs here yet. :-(
+#### `cmake .. -DASGARD_PROFILE_GPERF_MEM=1`
 
-Refer to [gperftools docs](https://github.com/gperftools/gperftools) for now.
+Refer to [gperftools docs](https://github.com/gperftools/gperftools) for more
+details.
+
+1. link the code with the `-ltcmalloc` option
+   (done for you during 'make')
+
+2. run the executable to be profiled with:
+    ```
+    $ HEAPPROFILE=some-name.hprof ./asgard -p continuity_6 -l 8 -d 3
+    ```
+    this produces a list of heap profile file name 'some-name.prof.XXXXX.heap'
+    ```
+    $ PPROF_PATH=/path/to/pprof HEAPCHECK=normal ./asgard -p continuity_6 -l 8 -d 3
+    ```
+    this performs a basic memory leack check'
+
+3. analyze the results with
+    ```
+    $ pprof --text ./asgard some-name.prof.XXXXX.heap
+    $ pprof --gv ./asgard some-name.hprof
+    ```
+
 
 ## Linux perf
 
 #### `cmake .. -DASGARD_PROFILE_PERF=1`
 
-Not implemented yet :-(
+More details can be found at [the Linux perf wiki](https://perf.wiki.kernel.org/index.php/Main_Page)
+
+1. Download and build Linux perf (done for you during 'make') perf is installed
+   in asgard/contrib/lperftools/bin
+
+   (flex and bison are dependencies and must be installed by user)
+
+2. run the executable to be profiled with: (System previlage must be given)
+
+    To get a runtime distribution:
+    ```
+    $ perf record ./asgard -p continuity_6 -l 8 -d 3
+    ```
+
+    To get a runtime call-graph
+    ```
+    $ perf record -g ./asgard -p continuity_6 -l 8 -d 3
+    ```
+
+3. display the results with `$ perf report`
 
 ## Valgrind
 
 #### `cmake .. -DASGARD_PROFILE_VALGRIND=1`
 
-Not implemented yet :-(
+See the [valgrind user manual](http://www.valgrind.org/docs/manual/manual.html)
+
+1. build/link the code with the `-g` option (will be done for you during 'make')
+
+2. To perform memory check. e.g.
+    ```
+    $ valgrind ---tool=memcheck --log-file=<filename> ./asgard -p continuity_6 -l 8 -d 3
+    ```
+    this produces a 'gmon.out' in the current directory
+
+3. Cache profling. e.g.  
+    Run the profile too
+    ```
+    $ valgrind --tool=cachegrind ./asgard -p continuity_6 -l 8 -d 3
+    ```
+    By default the outputfile is named cachegrind.out.<pid>
+   
+    Run report
+    ```
+    $ cg_annotate --auto=yes <cachegrind.out.<pid>>
+    ```
+    This generate a call-by-call  Cache performance
+
+4. Call graph
+    ```
+    $ valgrind --tool=callgrind [callgrind options] ./asgard -p continuity_6 -l 8 -d 3
+    $ callgrind_annotate [options] callgrind.out.<pid>
+    ```
+    for more details about call-graph generation, see the valgrind documentation
+    for it at [ch6](http://valgrind.org/docs/manual/cl-manual.html)
+
+5. Heap profiler
+    ```
+    $ valgrind --tool=massif [massif options] ./asgard -p continuity_6 -l 8 -d 3
+    $ ms_print massif.out.<pid>
+    ```
+    for more details about call-graph generation, see the valgrind documentation
+    for it at [ch9](http://valgrind.org/docs/manual/ms-manual.html)
