@@ -293,7 +293,7 @@ See the [valgrind user manual](http://www.valgrind.org/docs/manual/manual.html)
     $ ms_print massif.out.<pid>
     ```
 
-    "Massif Visualizer" is a nice tool for visualizing this data.
+    "Massif Visualizer" (e.g. available in apt) is a nice tool for visualizing this data.
 
     for more details about call-graph generation, see the valgrind documentation
     for it at [ch9](http://valgrind.org/docs/manual/ms-manual.html)
