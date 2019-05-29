@@ -63,13 +63,10 @@ or on the developer/IDE side.
 1. Verify CHANGELOG.md is appropriate with contributors, interested parties.
    Update as needed.
 1. Issue a PR to master.
-1. PR approver verifies that the tests run on at least two distinct
-   architectures, e.g. Intel Xeon, NVIDIA GPU. Rerun the nightlies if source or
-   configuration changes are pushed to the release candidate branch.
+1. PR approver verifies that the tests run on relevant architectures.
 1. Approve the PR
 1. Tag the release with the version number, e.g. 3.0.1
 1. Create a release using the Gitlab release tool
-1. Issue a PR from master to develop to update the development source with the
-   new versions and any patches made on the release candidate.
+1. Rebase develop onto tagged master commit with `git rebase --preserve-merges`
 1. Delete the release candidate branch.
 1. Make public announcement
