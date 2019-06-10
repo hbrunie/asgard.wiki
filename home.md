@@ -21,7 +21,7 @@ multiple topics can be found in the following pages.
     - Confirming the build
         - running tests
     - Special builds
-        - [[Profiling and memory checking|user-guide/profiling]]
+        - [[Profiling and memory checking|profiling]]
 - Running ASGarD
     - Program options
     - Custom PDEs
