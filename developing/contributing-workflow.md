@@ -25,7 +25,7 @@ This simplified gitflow is also described as
 [gitlab flow](https://docs.gitlab.com/ee/workflow/gitlab_flow.html),
 where ASGarD also uses release branches.
 
-This section will first describe how to set up a git environment to use Gitlab
+This section will first describe how to set up a git environment to use github
 for asgard development, and then how to use that environment to develop new
 features and contribute them back to the asgard project.
 
@@ -37,11 +37,12 @@ asgard repository via a pull request.
 ## Workflow summary
 **Note: Just reading this summary won't be enough the first time. Read the whole document!.**
 
-1. [Open an Issue](https://code.ornl.gov/asgard/asgard/issues/new) with the
+1. [Open an Issue](https://github.com/project-asgard/asgard/issues/new) with the
    `code` label before starting work. Describe the proposed changes.
 4. Create a new branch from 'develop' for your bugfix, feature, or enhancement,
    and checkout this new branch: `git checkout -b <uid>/<feature_branch>`
-5. Commit your changes: `git commit` (be sure your [[environment is correctly configured for committing|#basic-git-settings]])
+5. Commit your changes: `git commit` (be sure your environment is correctly
+   configured for committing: see below.)
 6. Push the changes in your branch to asgard/asgard : `git push -u origin <feature_branch>`.
 7. Submit your change to asgard/asgard by opening a pull request. After
    submitting the PR, the code is reviewed by the reviewers/maintainers
@@ -54,15 +55,16 @@ asgard repository via a pull request.
 ## Setup your environment
 
 The steps in this section should be a one-time process. The first step in the
-recurrent day-to-day development of ASGarD using git starts with the [[Create a separate branch|#create-a-separate-branch]] step below.
+recurrent day-to-day development of ASGarD using git starts with the "Create a
+separate branch" step below.
 
 ### Basic git settings
 
 Git attaches a name and email address to each commit in the logs, and this email
-address is also used to associate commits with the contributing Gitlab account.
-__Be sure that the email address you use here is one associated with your Gitlab
+address is also used to associate commits with the contributing github account.
+__Be sure that the email address you use here is one associated with your github
 account (add email addresses under account settings), as this is used to link
-Gitlab users to git commit authors.__ Use the following commands on any machine
+github users to git commit authors.__ Use the following commands on any machine
 where you will be using git for ASGarD development (replacing your name and
 email as appropriate):
 
@@ -81,14 +83,14 @@ For more useful git configuration hints, see this wiki's page on
 Cloning your ASGarD copy will download the code to your local machine so that
 you can make edits. This downloads the entire repository.
 
-    $ git clone https://code.ornl.gov/asgard/asgard.git
+    $ git clone https://github.com/project-asgard/asgard.git
 
 #### caching git username/password
 
 To avoid typing your username for remote git operations, you can modify the
-above command to add your Gitlab user ID before the URL:
+above command to add your github user ID before the URL:
 
-    $ git clone https://gitlab_id@code.ornl.gov/asgard/asgard.git
+    $ git clone https://github_id@github.com/project-asgard/asgard.git
 
 Also, refer to [[this page|git-credentials]] for some strategies for not
 having to type your password for remote git operations.
@@ -163,7 +165,7 @@ to work with than those whose histories have "bug fix," "typo," and "new
 feature" throughout.
 
 - The first line summary should give a brief description of what the commit
-  does. `git log --oneline` and many parts of Gitlab only show the first line of
+  does. `git log --oneline` and many parts of github only show the first line of
   the commit, so it is important that the summary be as useful as possible.
 - The summary can be given a larger context using a colon by convention. For
   example, "inverse update: added cublas capability to Fahy algorithm" This
@@ -179,16 +181,16 @@ __([MGL] squash typos/bugfixes out of intermediate commits)__
 ## Create a pull request
 
 After you are confident that your branch passes all tests and follows the
-[[Coding conventions in ASGarD|coding-conventions]], you are ready to submit
+[[Coding conventions in ASGarD|coding-standards]], you are ready to submit
 a pull request.
 
 1. Push your branch that has the new feature to the main asgard repository
-   on Gitlab:
+   on github:
 
         $ git push -u origin <feature_branch>
 
-2. Create the pull request using the Gitlab web interface. Once you have pushed
-   your branch to Gitlab, several buttons will show up that allow you to start a
+2. Create the pull request using the github web interface. Once you have pushed
+   your branch to github, several buttons will show up that allow you to start a
    pull request. They all eventually accomplish the same thing.
 
    On the next screen, there may not be any changes shown. Be sure to specify
@@ -210,11 +212,11 @@ See also [GitHub's "How to write the perfect pull request"](https://github.com/b
       keep working, or remove the "[WIP]" prefix when it is ready to be
       considered for merge.
 - The description describes what you have done.
-    - Include references to issues and bugs with "#1234", and Gitlab will
+    - Include references to issues and bugs with "#1234", and github will
       automatically create the link for you. This syntax also works in the PR
       discussion.
     - If you include [auto-close syntax](https://help.github.com/articles/closing-issues-via-commit-messages/)
-      in the description, the corresponding Gitlab issue in the same repository
+      in the description, the corresponding github issue in the same repository
       will be automatically closed when the PR is merged. This syntax doesn't
       work in the pull request discussion.
     - In the PR description or later discussion, you can @mention users or teams
@@ -227,7 +229,7 @@ have some prior expertise about the changes being added by the pull request.
 It is very common to need to make changes to the code after the pull request has
 been submitted, e.g. as a result of code-review and discussion. To update the
 pull request with new code, simply make the changes in the same branch, commit,
-and push the new commits to Gitlab.
+and push the new commits to github.
 
     $ git commit
     $ git push
@@ -243,7 +245,7 @@ Once in a while, you will need to sync your branch with 'develop' from the
 original asgard/asgard repository. This can happen when:
 
 - Someone tells you that there are merge conflicts
-- Gitlab/CI/Jenkins tells you that your branch could not be automatically merged
+- github/CI/Jenkins tells you that your branch could not be automatically merged
 - You need some new change from 'develop' that was made/merged after you started
   your branch.
 
@@ -264,7 +266,7 @@ above, you simply need to merge 'develop' from upstream (asgard/asgard).
 
 Once the branch has been merged into the 'develop' branch asgard/asgard from
 the pull request, you may now delete the branch from your local and/or forked
-Gitlab repositories. __The branch in your Gitlab fork will normally be deleted
+github repositories. __The branch in your github fork will normally be deleted
 for you as part of the merge, but you will still need to delete it from your
 local repository clones.__
 
@@ -272,7 +274,7 @@ To delete a branch in your local repository:
 
     $ git branch -d <feature_branch>
 
-To delete the branch from your remote Gitlab fork, you push a null branch
+To delete the branch from your remote github fork, you push a null branch
 (usually not necessary):
 
     $ git push origin :<feature_branch>
@@ -284,7 +286,7 @@ To delete the branch from your remote Gitlab fork, you push a null branch
 
     - for usernames, include it in the repository url when cloning, adding a
       remote, etc. E.g. `git clone https://username@code.ornl.gov/username/asgard.git` and
-      `git remote add upstream https://username@code.ornl.gov/asgard/asgard.git`
+      `git remote add upstream https://username@github.com/project-asgard/asgard.git`
     - for passwords, there are a couple of options:
         1. Use [SSH keys](https://docs.gitlab.com/ee/ssh/)
         2. Cache your password for a certain amount of time. Add the following to your `~/.gitconfig`:
@@ -319,7 +321,7 @@ To delete the branch from your remote Gitlab fork, you push a null branch
     - The entire [Pro Git](https://git-scm.com/book/en/v2) book is available
       online for free.
 
-    - There are several pages on our wiki at [[git home|git-home]]
+    - There are several pages https://grahamlopez.org/git with intermediate material.
 
     - www.lynda.com has a 6-hour online training course that is self-paced on
       your own schedule. The name of the course is "Git Essential Training" --
