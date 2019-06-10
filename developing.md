@@ -46,7 +46,7 @@ For developers, when using issues remember to:
 
 ## Miscellaneous
 
-- [[general notes about using git|git]]
+- [[general notes about using git|https://grahamlopez.org/git]]
 - [[functional diagram of the pre-ASGarD code|pre-asgard]]
 - [[installing and using clang-format|c++-formatting]]
 - [[setting up code.ornl.gov Gitlab CI (nothing to see here)|gitlab-ci]]
