@@ -51,7 +51,7 @@ To add a new component:
 
 # Structural overview
 
-![asgard structural overview](/developing/images/asgard_structure.png)
+![[asgard structural overview|asgard_structure.png]]
 
 generated with:
 ```

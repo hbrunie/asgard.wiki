@@ -6,18 +6,18 @@ the advice here will result in a much better experience for both you and the
 maintainers.
 
 1. We guarantee a PR review turnaround time according to the following formula:
-          
+
         max # business days review turnaround = 2^(# lines in PR / 100)
 2. Please feel free to open an issue or even a PR with the label `[WIP]` to
    discuss your idea. Early feedback is your friend.
-3. Familiarize yourself with our [expectations](/developing/coding-standards)
+3. Familiarize yourself with our [[expectations|coding-standards]]
    for contributed code.
 4. If you like, take a look at the
-   [code review checklist](/developing/code-reviews) that we try to follow.
+   [[code review checklist|code-reviews]] that we try to follow.
 
 # Workflow process
 
-We use the [gitflow model](/git/git-workflow) of development, but without forked
+We use the [[gitflow model|git-workflow]] of development, but without forked
 repositories. This allows new code to undergo review and testing in an effort to
 increase quality and maintainability, a better release process.
 
@@ -41,11 +41,11 @@ asgard repository via a pull request.
    `code` label before starting work. Describe the proposed changes.
 4. Create a new branch from 'develop' for your bugfix, feature, or enhancement,
    and checkout this new branch: `git checkout -b <uid>/<feature_branch>`
-5. Commit your changes: `git commit` (be sure your [environment is correctly configured for committing](#basic-git-settings))
+5. Commit your changes: `git commit` (be sure your [[environment is correctly configured for committing|#basic-git-settings]])
 6. Push the changes in your branch to asgard/asgard : `git push -u origin <feature_branch>`.
 7. Submit your change to asgard/asgard by opening a pull request. After
    submitting the PR, the code is reviewed by the reviewers/maintainers
-   according to the [Code review checklist](/developing/code-reviews)
+   according to the [[Code review checklist|code-reviews]]
    Once the reviewers and PR author reach an agreement, the author asks a
    maintainer to merge the changes.
 8. After the PR is merged, delete the local branch `git branch -d <feature_branch>`
@@ -54,7 +54,7 @@ asgard repository via a pull request.
 ## Setup your environment
 
 The steps in this section should be a one-time process. The first step in the
-recurrent day-to-day development of ASGarD using git starts with the [Create a separate branch](#create-a-separate-branch) step below.
+recurrent day-to-day development of ASGarD using git starts with the [[Create a separate branch|#create-a-separate-branch]] step below.
 
 ### Basic git settings
 
@@ -75,7 +75,7 @@ Using `--global` is optional and places the supplied information into
 config` for more details.
 
 For more useful git configuration hints, see this wiki's page on
-[git shortcuts and configuration](/git/shortcuts-and-configuration)
+[[git shortcuts and configuration|shortcuts-and-configuration]]
 
 ### Clone your copy of the ASGarD repo
 Cloning your ASGarD copy will download the code to your local machine so that
@@ -90,7 +90,7 @@ above command to add your Gitlab user ID before the URL:
 
     $ git clone https://gitlab_id@code.ornl.gov/asgard/asgard.git
 
-Also, refer to [this page](/git/git-credentials) for some strategies for not
+Also, refer to [[this page|git-credentials]] for some strategies for not
 having to type your password for remote git operations.
 
 At this point, your git-asgard development environment should be set up and
@@ -179,7 +179,7 @@ __([MGL] squash typos/bugfixes out of intermediate commits)__
 ## Create a pull request
 
 After you are confident that your branch passes all tests and follows the
-[Coding conventions in ASGarD](/developing/coding-conventions), you are ready to submit
+[[Coding conventions in ASGarD|coding-conventions]], you are ready to submit
 a pull request.
 
 1. Push your branch that has the new feature to the main asgard repository
@@ -290,7 +290,7 @@ To delete the branch from your remote Gitlab fork, you push a null branch
         2. Cache your password for a certain amount of time. Add the following to your `~/.gitconfig`:
                     [credential]
                        helper = cache --timeout=3600
-        3. Use gpg as described in the [git credentials](/git/git-credentials)
+        3. Use gpg as described in the [[git credentials|git-credentials]]
            wiki page.
 
 2. `git diff` and `git log` don't show colored output (e.g. on Titan)
@@ -319,7 +319,7 @@ To delete the branch from your remote Gitlab fork, you push a null branch
     - The entire [Pro Git](https://git-scm.com/book/en/v2) book is available
       online for free.
 
-    - There are several pages on our wiki at [git home](/git/git-home)
+    - There are several pages on our wiki at [[git home|git-home]]
 
     - www.lynda.com has a 6-hour online training course that is self-paced on
       your own schedule. The name of the course is "Git Essential Training" --

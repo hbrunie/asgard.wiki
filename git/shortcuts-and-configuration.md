@@ -24,7 +24,7 @@ Using your username in clone url saves typing at every server interaction (pull,
 ```
 git clone https://username@code.ornl.gov/username/repo_name.git
 ```
-Setting up ssh keys saves more typing at every server interaction. Also, see the page on [git credentials](./git_credentials) for more options about safely storing your git passwords.
+Setting up ssh keys saves more typing at every server interaction. Also, see the page on [[git credentials|git_credentials]] for more options about safely storing your git passwords.
 
 
 Here is my `.gitconfig`. It sets up some nice conveniences for day-to-day working with git. Colors when diffing code and looking at branching graphs helps me quickly understand output that is otherwise too busy.  Aliases save me a lot of typing, and mean I don't have to remember complex combinations of options.

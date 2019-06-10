@@ -37,7 +37,7 @@ git workflows that work  (http://blog.endpoint.com/2014/05/git-workflows-that-wo
 getting solid at git rebase vs. merge (https://medium.com/@porteneuve/getting-solid-at-git-rebase-vs-merge-4fa1a48c53aa#.wozxfe8am)  
 git ways of rewriting history (https://robots.thoughtbot.com/git-interactive-rebase-squash-amend-rewriting-history)  
 
-If you want to experiment with the Gitflow model, This script ([gitflow_history.sh](/uploads/3ffd72450352f16d96ec6d4eeeff6a20/gitflow_history.sh)) will generate the history shown in the Gitflow figure above; just execute in an empty directory.
+If you want to experiment with the Gitflow model, This script ([[gitflow_history.sh|gitflow_history.sh)]] will generate the history shown in the Gitflow figure above; just execute in an empty directory.
 
 ## miscellaneous non-git resources
 make code citable (https://guides.github.com/activities/citable-codehttps://guides.github.com/activities/citable-code/)  
