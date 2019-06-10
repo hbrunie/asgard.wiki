@@ -2,36 +2,36 @@ These are some pages to help developers get familiar with the workflow that is
 used in the ASGarD project; anyone who intends to contribute code to ASGarD is
 assumed to be familiar with the pages in this section of the wiki.
 
-## [Structural Overview of ASGarD](/developing/structure-overview)
+## [[Structural Overview of ASGarD|structure-overview]]
 
 A short explanation of the layout of the ASGarD C++ code repository and how the
 code is generally structured.
 
 #### More details about the code
 
-- [view semantics for vectors/matrices](/developing/view-semantics)
+- [[view semantics for vectors/matrices|view-semantics]]
 
-## [Contributing code](/developing/contributing-workflow)
+## [[Contributing code|contributing-workflow]]
 
 This page is for developers who wish to contribute code to the main ASGarD codebase.
 It explains our process and expectations.
 
-## [Making tests for your code](/developing/making-tests)
+## [[Making tests for your code|making-tests]]
 
 We require that all C++ code is unit tested, so here are some hints and
 guidelines about how to contribute tests along with your code.
 
-## [ASGarD project coding standards and conventions](/developing/coding-standards)
+## [[ASGarD project coding standards and conventions|coding-standards]]
 
 A quick summary of our coding standards and references to general materials
 about C++ and development best practices.
 
-## [Code reviews checklist](/developing/code-reviews)
+## [[Code reviews checklist|code-reviews]]
 
 All code in the ASGarD undergoes peer review. This summarizes the process and
 contains a checklist of things that reviewers should be looking for.
 
-## [A page for maintainers](/developing/for-maintainers)
+## [[A page for maintainers|for-maintainers]]
 
 How to handle pull requests, make versioned releases, etc.
 
@@ -46,7 +46,7 @@ For developers, when using issues remember to:
 
 ## Miscellaneous
 
-- [general notes about using git](/git)
-- [functional diagram of the pre-ASGarD code](/developing/pre-asgard)
-- [installing and using clang-format](/developing/c++-formatting)
-- [setting up code.ornl.gov Gitlab CI (nothing to see here)](/developing/gitlab-ci)
+- [[general notes about using git|git]]
+- [[functional diagram of the pre-ASGarD code|pre-asgard]]
+- [[installing and using clang-format|c++-formatting]]
+- [[setting up code.ornl.gov Gitlab CI (nothing to see here)|gitlab-ci]]

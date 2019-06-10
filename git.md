@@ -19,17 +19,17 @@ things to remember about using these pages:
    can safely be skipped.
 
 Table of Contents
-- [git Philosophy](/git/git-philosophy)
-- [Best Practices](/git/best-practices)
-- [Confusion](/git/confusion)
-- [Shortcuts and Configuration](/git/shortcuts-and-configuration)
-- [git Workflows](/git/git-workflow)
-- [Repo Histories](/git/repo-histories)
-- [Resources](/git/resources)
-- [Unsorted](/git/unsorted-git)
+- [[git Philosophy|git-philosophy]]
+- [[Best Practices|best-practices]]
+- [[Confusion|confusion]]
+- [[Shortcuts and Configuration|shortcuts-and-configuration]]
+- [[git Workflows|git-workflow]]
+- [[Repo Histories|repo-histories]]
+- [[Resources|resources]]
+- [[Unsorted|unsorted-git]]
 
 Other Pages
-- [saving git credentials](/git/git-credentials)
-- [using a bare repo for dot files management](/git/bare-repo-dotfiles)
-- [signing code with git](/git/signing-code)
+- [[saving git credentials|git-credentials]]
+- [[using a bare repo for dot files management|bare-repo-dotfiles]]
+- [[signing code with git|signing-code]]
 - [Measuring the many sizes of a Git repository (GitHub Blog)](https://blog.github.com/2018-03-05-measuring-the-many-sizes-of-a-git-repository/)
