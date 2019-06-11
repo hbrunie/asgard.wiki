@@ -69,3 +69,12 @@ install cuda from runfile
 enable gpu passthrough for lxd (roughly following https://stgraber.org/2017/03/21/cuda-in-lxd/)
 - `lxc config device add container-name gpu gpu` for all gpus
 - `lxc config device add container-name gpu gpu id=0` to pick the first gpu
+
+
+# jenkins
+
+moving to github necessitated using jenkins, at least temporarily.
+
+1. create 'jenkins' lxc container on fusiont5 and expose a port for the web interface
+2. install openjdk-8-jdk
+3. follow the instructions at https://wiki.jenkins.io/display/JENKINS/Installing+Jenkins+on+Ubuntu
