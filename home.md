@@ -9,6 +9,14 @@ multiple topics can be found in the following pages.
 
 # ASGarD Quickstart
 
+Build and test ASGarD
+```
+$ git clone https://github.com/project-asgard/asgard.git
+$ mkdir build && cd build
+$ cmake ..
+$ make -j
+$ ctest -j8
+```
 - Building ASGarD
     - Requirements
         - C++17
