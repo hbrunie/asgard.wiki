@@ -78,7 +78,7 @@ echo "pre-commit hook checking code formatting"
 
 clean=0
 # the list of files to be committed
-for bob in $(git diff --cached --name-status | awk '$1 != "D" { print $2 }') ; do
+for bob in $(git diff --cached --name-status | awk '$1 != "D" { print $2 }' | grep '\.cpp$\|\.hpp$'); do
   diff -u --color ${bob} <(clang-format ${bob})
   if [[ $? != 0 ]] ; then clean=1 ; fi # save if we saw a difference
 done
