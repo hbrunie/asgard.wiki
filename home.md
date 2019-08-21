@@ -30,6 +30,7 @@ $ ctest -j8
         - running tests
     - Special builds
         - [[Profiling and memory checking|profiling]]
+        - [[Specific platforms|platforms]]
 - Running ASGarD
     - Program options
     - Custom PDEs
