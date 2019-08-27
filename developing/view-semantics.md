@@ -84,3 +84,16 @@ other comments:
 - no converting moves, but allow converting (precision) copies as a
   compromise (rule 8). Still no converting copies on memory type (rule 7).
 ```
+
+# Addendum for resource type
+
+## Brief background on tensor resource type
+
+An additional template argument has been added to tensors, `resource`. Resource is an enumerated type with either `device` or `host` value. The default value for tensors is `host`, which indicates that the tensor's underlying memory is allocated in CPU RAM. `device` tensors are allocated in accelerator RAM when the appropriate build option is set (`ASGARD_USE_CUDA`, for now, although we anticipate support for vendors beyond NVIDIA), and fall back to CPU RAM allocation otherwise. `device` tensors have a restricted API; most tensor member functions are disabled. `fast_math` functions do accept `device` tensor arguments, however, to enable BLAS functionality on accelerators.  
+
+## Implications for view semantics
+
+All of the above view semantic rules apply to `device` and `host` owners/views. But, a view's resource type must match that of its owner. That is, `device` views can only be created from `device` owners, and `host` views can only be created from `host` owners.
+
+
+
