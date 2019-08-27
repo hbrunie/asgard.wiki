@@ -89,7 +89,7 @@ other comments:
 
 ## Brief background on tensor resource type
 
-An additional template argument has been added to tensors, `resource`. Resource is an enumerated type with either `device` or `host` value. The default value for tensors is `host`, which indicates that the tensor's underlying memory is allocated in CPU RAM. `device` tensors are allocated in accelerator RAM when the appropriate build option is set (`ASGARD_USE_CUDA`, for now, although we anticipate support for vendors beyond NVIDIA), and fall back to CPU RAM allocation otherwise. `device` tensors have a restricted API; most tensor member functions are disabled. `fast_math` functions do accept `device` tensor arguments, however, to enable BLAS functionality on accelerators.  
+An additional template argument has been added to tensors, `resource`. Resource is an enumerated type with either `device` or `host` value. The default value for tensors is `host`, which indicates that the tensor's underlying memory is allocated in CPU RAM. `device` tensors are allocated in accelerator RAM when the appropriate build option is set (`ASGARD_USE_CUDA`, for now, although we anticipate support for vendors beyond NVIDIA). If this option is not set, `device` tensors fall back to CPU RAM allocation. Additionally, `device` tensors have a restricted API; most tensor member functions are disabled. `fast_math` functions do accept `device` tensor arguments, however, to enable BLAS functionality on accelerators.  
 
 ## Implications for view semantics
 
