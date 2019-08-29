@@ -24,6 +24,8 @@ Some specific choices that we want to highlight for the ASGarD project:
     - class names, variables, (including object instances) and class members start with lowercase
     - compile-time constants, including template parameters are `ALL_CAPS`
     - private members begin with a single underscore e.g. `int _data_member`
+    - avoid overloading terms, including from other domains
+    - East const (http://slashslash.info/eastconst/)
 - hygiene
     - avoid `using namespace ...` and minimize `using` and `typedef`
     - use `assert()` as much as possible
@@ -35,6 +37,9 @@ Some specific choices that we want to highlight for the ASGarD project:
     - use `auto` when appropriate, but not at the expense of understandability
     - avoid use of ifdefs especially, and preprocessor macros in general
     - minimize use of `.data()` and obtaining unprotected access to memory
+    - Simplest api possible - don't pass objects by rvalue reference when it
+      doesn't provide a performance benefit, and when we do need to do that,
+      make it clear in the function name that we are taking ownership.
 - structure
     - source files are defined as components
         - logical unit of functionality
@@ -52,6 +57,12 @@ Some specific choices that we want to highlight for the ASGarD project:
         - private members begin with a single underscore e.g. `int _data_member`
     - variables are declared as close as possible to first use
     - variables(/classes) are initialized(/instantiated) at declaration
+    - no return statements in constructors or void functions (unless returning
+      early)
+    - minimize use of early returns
+    - Composition is easier to read and understand than inheritance, but
+      functional input/output is easier to read and understand than either.
+      Avoid superfluous classes, e.g. those that simply wrap a container.
 - avoid using C++ exceptions
     - less confusion in (parallel) error code paths
     - enable (possibly) more compiler/std optimizations
