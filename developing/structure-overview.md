@@ -4,7 +4,7 @@
 - `contrib` holds third party libraries required by the project. These include things like Catch2, Clara, and a locally-built BLAS/Lapack if requested by the user at configure time.
 - `src` holds all of the component file triads, as well as the main.cpp that defines main() for the ASGarD binary.
 - `testing` contains support files for code testing, including the data files holding golden values for comparison, the matlab scripts to generate the golden values, and any global auxiliary functions needed for testing.
-- `build` this directory is not tracked in the repo, but is where the code expects to be built. This restriction will be lifted in the future to support out-of-tree builds (see https://code.ornl.gov/asgard/asgard/issues/34).
+- `build` this directory is not tracked in the repo, but is where the code expects to be built. This restriction will be lifted in the future to support out-of-tree builds (see https://github.com/project-asgard/asgard/issues/34).
 
 # Component-based structure
 
