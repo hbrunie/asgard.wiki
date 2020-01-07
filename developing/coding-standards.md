@@ -63,6 +63,7 @@ Some specific choices that we want to highlight for the ASGarD project:
     - Composition is easier to read and understand than inheritance, but
       functional input/output is easier to read and understand than either.
       Avoid superfluous classes, e.g. those that simply wrap a container.
+    - push details as far downward in the implementation as possible without repeating code or incurring unacceptable (measured) performance penalties.
 - avoid using C++ exceptions
     - less confusion in (parallel) error code paths
     - enable (possibly) more compiler/std optimizations
