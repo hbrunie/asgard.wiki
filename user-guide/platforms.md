@@ -17,18 +17,17 @@ access the login node:
 ssh cori.nersc.gov
 ```
 
-after log in, request an interactive job.
-e.g., for 30 minutes in length, all cpu cores, 1 gpu:
-```
-salloc -C gpu -N 1 -t 30 -c 80 --gres=gpu:1 -A [project name]
-```
-(the `c` argument is for all 40 cores (hyperthreading))
-
 load some required modules:
 ```
 module purge
 module load esslurm intel PrgEnv-gnu cuda cmake
 ```
+
+next, request an allocation on a GPU node:
+```
+salloc -C gpu --nodes=1 --ntasks=1 --cpus-per-task=80 -t 40 --exclusive --gres=gpu:1 -A [project name]
+```
+(the `cpus-per-task` argument is for all 40 cores (hyperthreading))
 
 make a build directory, make project:
 ```
