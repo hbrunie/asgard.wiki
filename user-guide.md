@@ -16,5 +16,5 @@ Welcome to the ASGarD User Guide
     - Confirming the build
         - running tests
 - Running ASGarD
-    - Program options
-    - Custom PDEs
+    - [[Program options|program-options]]
+    - [[Custom PDEs|custom-pdes]]
