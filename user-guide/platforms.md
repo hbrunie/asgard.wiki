@@ -18,7 +18,7 @@ ssh cori.nersc.gov
 ```
 
 after log in, request an interactive job.
-e.g., for 30 minutes in length, 5 cpu cores, 1 gpu:
+e.g., for 30 minutes in length, all cpu cores, 1 gpu:
 ```
 salloc -C gpu -N 1 -t 30 -c 80 --gres=gpu:1 -A [project name]
 ```
