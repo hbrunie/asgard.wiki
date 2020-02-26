@@ -70,4 +70,4 @@ or on the developer/IDE side.
 1. Rebase develop onto tagged master commit with `git rebase --preserve-merges`
 1. Delete the release candidate branch.
 1. Make public announcement
-1. All developers need to `git fetch; git co develop; git reset --hard origin/develop`
+1. All developers need to `git fetch; git co develop; git reset --hard upstream/develop`
