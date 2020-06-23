@@ -306,6 +306,7 @@ Each run command is followed by size of entire problem in GPU DRAM.
 
 
 `./asgard -p continuity_2 -l 2 -d 2`
+
 Small 2d problem (run on a laptop), DOF=32
 
 coefficient size (MB, existing allocation): 0.524288
@@ -315,6 +316,7 @@ x/fx allocation (MB): 0.014336
 workspace allocation (MB): 6.42253
 
 `./asgard -p continuity_2 -l 10 -d 4`
+
 Large 2d problem, DOF=98304
 
 coefficient size (MB, existing allocation): 536.871
