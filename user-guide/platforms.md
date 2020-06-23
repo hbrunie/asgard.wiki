@@ -60,7 +60,7 @@ next, request an allocation on a GPU node:
 ```
 salloc -C gpu --nodes=1 --ntasks-per-node=2 --cpus-per-task=40 -t 40 --exclusive --gres=gpu:2 -A [project name]
 ```
-(the `cpus-per-task` argument is for all 40 cores (hyperthreading))
+(the `cpus-per-task` argument is for all 40 cores (hyperthreading), split between 2 ranks)
 
 make a build directory, make project:
 ```
