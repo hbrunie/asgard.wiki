@@ -73,7 +73,7 @@ make -j
 finally, use `srun` to launch the application:
 ```
 export OMP_NUM_THREADS=20
-srun -n 2 asgard -p continuity_6 -l 3 -d 4
+mpirun -n 2 asgard -p continuity_6 -l 3 -d 4
 ```
-(note `-n 2` matches `--ntasks-per-node` and `--gres=gpu:2` above.)
+(note `-n 2` matches `--ntasks-per-node` and `--gres=gpu:2` above. `OMP_NUM_THREADS` should be set to ranks/cores.)
 
