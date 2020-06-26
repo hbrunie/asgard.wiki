@@ -70,7 +70,7 @@ cmake ../ -DASGARD_USE_CUDA=1 -DASGARD_USE_MPI=1 -DCMAKE_CXX_COMPILER=mpicxx
 make -j
 ```
 
-finally, use `srun` to launch the application:
+finally, use `mpirun` to launch the application:
 ```
 export OMP_NUM_THREADS=20
 mpirun -n 2 asgard -p continuity_6 -l 3 -d 4
