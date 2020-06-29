@@ -406,7 +406,7 @@ workspace size (MB): 98,698
 
 `./asgard -p continuity_6 -l 6 -d 4`
 
-DOF=21,856,256, very large 6d problem. use multiple nodes/GPUs; some long time I wasn't willing to wait per timestep.
+DOF=21,856,256, very large 6d problem. use multiple nodes/GPUs.
 
 coefficient size (MB): 19
 
