@@ -305,26 +305,43 @@ Each run command is followed by size of entire problem in GPU DRAM.
 (Note we can still run problems where below allocations exceed GPU DRAM size. The problem is broken into pieces based on workspace limit in main, currently hardcoded to 10GB. However, we don't have a means of splitting coefficients yet, so those have to fit.)
 
 
+### 2D
+
+
 `./asgard -p continuity_2 -l 2 -d 2`
 
-Small 2d problem (run on a laptop), DOF=32
+DOF=32. small 2d problem. can run on laptop. ~1 sec timesteps.
 
-coefficient size (MB, existing allocation): 0.524288
+coefficient size (MB): <1
 
-x/fx allocation (MB): 0.014336
+solution size (MB): <1
 
-workspace allocation (MB): 6.42253
+workspace size (MB): 6
+
 
 `./asgard -p continuity_2 -l 10 -d 4`
 
-Large 2d problem, DOF=98304
+DOF=98304, large 2d problem. probably need a workstation. ~3.5 sec timesteps.
 
-coefficient size (MB, existing allocation): 536.871
+coefficient size (MB): 537
 
-x/fx allocation (MB): 0.786432
+solution size (MB): <1
 
-workspace allocation (MB): 19327.4
+workspace size (MB): 19,327
 
 
+`./asgard -p continuity_2 -l 12 -d 4`
 
- 
+DOF=458752, very large 2d problem. could benefit from multiple GPUs. ~50% DRAM on our Titan V cards is consumed by coefficients, which have to be resident with our current design. 1-2 minute timesteps.
+
+coefficient size (MB): 8590
+
+solution size (MB): 4
+
+workspace size (MB): 420,907 
+
+
+### 3D
+
+
+`./asgard -p continuity_3 -l 3 -d 2`
