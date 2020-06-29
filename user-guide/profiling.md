@@ -304,6 +304,8 @@ Each run command is followed by size of entire problem in GPU DRAM.
 
 (Note we can still run problems where below allocations exceed GPU DRAM size. The problem is broken into pieces based on workspace limit in main, currently hardcoded to 10GB. However, we don't have a means of splitting coefficients yet, so those have to fit.)
 
+Approximate time per explicit timestep is given; this is for a single Titan V on our workstation.
+
 
 ### 2D
 
@@ -316,12 +318,12 @@ coefficient size (MB): <1
 
 solution size (MB): <1
 
-workspace size (MB): 6
+workspace size (MB): <1
 
 
 `./asgard -p continuity_2 -l 10 -d 4`
 
-DOF=98304, large 2d problem. probably need a workstation. ~3.5 sec timesteps.
+DOF=98,304, large 2d problem. ~3.5 sec timesteps.
 
 coefficient size (MB): 537
 
@@ -332,9 +334,9 @@ workspace size (MB): 19,327
 
 `./asgard -p continuity_2 -l 12 -d 4`
 
-DOF=458752, very large 2d problem. could benefit from multiple GPUs. ~50% DRAM on our Titan V cards is consumed by coefficients, which have to be resident with our current design. 1-2 minute timesteps.
+DOF=458,752, very large 2d problem. could benefit from multiple GPUs. ~50% DRAM on our Titan V cards is consumed by coefficients, which have to be resident with our current design. 1-2 minute timesteps.
 
-coefficient size (MB): 8590
+coefficient size (MB): 8,590
 
 solution size (MB): 4
 
@@ -345,3 +347,69 @@ workspace size (MB): 420,907
 
 
 `./asgard -p continuity_3 -l 3 -d 2`
+
+DOF=304, small 3d problem. can run on laptop; 1-2 sec timesteps.
+
+coefficient size (MB): <1
+
+solution size (MB): <1
+
+workspace size (MB): <1
+
+
+`./asgard -p coninuity_3 -l 8 d 4`
+
+DOF=262,144, large 3d problem. 7-8 sec timesteps.
+
+coefficient size (MB): 75
+
+solution size (MB): 2
+
+workspace size (MB): 51,539
+
+
+`./asgard -p continuity_3 -l 11 -d 4`
+
+DOF=1,458,176, very large 3d problem, could use multiple GPUs. ~5 min per timestep.
+
+coefficient size (MB): 1,208
+
+solution size (MB): 12
+
+workspace size (MB): 1,594,710
+
+
+### 6D
+
+
+`./asgard -p continuity_6 -l 2 -d 4`
+
+DOF=139,264, small 6d problem. can be run on a laptop. ~2 sec per timestep.
+
+coefficient size (MB): <1
+
+solution size (MB): 1
+
+workspace size (MB): 455
+
+
+`./asgard -p continuity_6 -l 4 -d 4`
+
+DOF=2,052,096, large 6d problem. multiple GPUs will help; ~30 sec per timestep.
+
+coefficient size (MB): 2
+
+solution size (MB): 16
+
+workspace size (MB): 98,698
+
+
+`./asgard -p continuity_6 -l 6 -d 4`
+
+DOF=21,856,256, very large 6d problem. use multiple nodes/GPUs; some long time I wasn't willing to wait per timestep.
+
+coefficient size (MB): 19
+
+solution size (MB): 175
+
+workspace size (MB): 112,960,000
