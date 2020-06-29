@@ -298,7 +298,7 @@ See the [valgrind user manual](http://www.valgrind.org/docs/manual/manual.html)
     for more details about call-graph generation, see the valgrind documentation
     for it at [ch9](http://valgrind.org/docs/manual/ms-manual.html)
 
-## Sample problem sizes [in progress]
+## Sample problem sizes
 
 Each run command is followed by size of entire problem in GPU DRAM.
 
