@@ -30,7 +30,7 @@ module load esslum
 ```
 salloc -C gpu --nodes=1 --ntasks=1 --cpus-per-task=10 -t 40 --exclusive --gpus=1 -A [project name]
 ```
-(the `--cpus-per-task` argument is for all 40 cores (hyperthreading))
+(the `--cpus-per-task` argument is for logical cores, so set to 2x the number of physical cores you want.)
 
 4. Then load some required modules. One typically compiles the CPU code with GCC and the GPU code with CUDA:
 
