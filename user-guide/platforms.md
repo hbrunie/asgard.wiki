@@ -20,14 +20,14 @@ ssh cori.nersc.gov
 load some required modules:
 ```
 module purge
-module load esslurm intel PrgEnv-gnu cuda cmake
+module load esslurm intel gcc cuda cmake
 ```
 
 next, request an allocation on a GPU node:
 ```
-salloc -C gpu --nodes=1 --ntasks=1 --cpus-per-task=80 -t 40 --exclusive --gres=gpu:1 -A [project name]
+salloc -C gpu --nodes=1 --ntasks=1 --cpus-per-task=80 -t 40 --exclusive --gpus=1 -A [project name]
 ```
-(the `cpus-per-task` argument is for all 40 cores (hyperthreading))
+(the `--cpus-per-task` argument is for all 40 cores (hyperthreading))
 
 make a build directory, make project:
 ```
@@ -40,6 +40,8 @@ make -j
 finally, use `srun` to launch the application:
 ```
 export OMP_NUM_THREADS=40
+export OMP_PROC_BIND=spread
+export OMP_PLACES=cores
 srun asgard -p continuity_6 -l 3 -d 4
 ```
 
@@ -53,12 +55,14 @@ ssh cori.nersc.gov
 load some required modules:
 ```
 module purge
-module load esslurm intel PrgEnv-gnu cuda cmake openmpi
+module load esslurm intel gcc cuda cmake openmpi/4.0.3
 ```
+
+Note you _must_ request the 4.0.3 version of the `openmpi` module - other `openmpi` modules on Cori are not configured for Cori GPU.
 
 next, request an allocation on a GPU node:
 ```
-salloc -C gpu --nodes=1 --ntasks-per-node=2 --cpus-per-task=40 -t 40 --exclusive --gres=gpu:2 -A [project name]
+salloc -C gpu --nodes=1 --ntasks-per-node=2 --cpus-per-task=40 -t 40 --exclusive --gpus-per-task=1 -A [project name]
 ```
 (the `cpus-per-task` argument is for all 40 cores (hyperthreading), split between 2 ranks)
 
@@ -70,10 +74,12 @@ cmake ../ -DASGARD_USE_CUDA=1 -DASGARD_USE_MPI=1 -DCMAKE_CXX_COMPILER=mpicxx
 make -j
 ```
 
-finally, use `mpirun` to launch the application:
+finally, use `srun` to launch the application:
 ```
 export OMP_NUM_THREADS=20
-mpirun -n 2 asgard -p continuity_6 -l 3 -d 4
+export OMP_PROC_BIND=spread
+export OMP_PLACES=cores
+srun asgard -p continuity_6 -l 3 -d 4
 ```
-(note `-n 2` matches `--ntasks-per-node` and `--gres=gpu:2` above. `OMP_NUM_THREADS` should be set to ranks/cores.)
+This assigns 1 OpenMP thread to each physical core.
 
