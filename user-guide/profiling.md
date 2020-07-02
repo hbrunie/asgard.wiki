@@ -304,7 +304,9 @@ Each run command is followed by size of entire problem in GPU DRAM.
 
 (Note we can still run problems where below allocations exceed GPU DRAM size. The problem is broken into pieces based on workspace limit in main, currently hardcoded to 10GB. However, we don't have a means of splitting coefficients yet, so those have to fit.)
 
-Approximate time per explicit timestep is given; this is for a single Titan V on our workstation.
+Approximate time per explicit timestep is given; this is for a single Titan V on our workstation. 
+
+Runtimes are measured with runs on Cori.
 
 
 ### 2D
@@ -320,6 +322,10 @@ solution size (MB): <1
 
 workspace size (MB): <1
 
+runtime (with GPU): 0m 0.822s
+
+runtime (without GPU): 0m 0.451s
+
 
 `./asgard -p continuity_2 -l 10 -d 4`
 
@@ -331,6 +337,9 @@ solution size (MB): <1
 
 workspace size (MB): 19,327
 
+runtime (with GPU): 0m 26.043s
+
+runtime (without GPU): 15m 59.284s
 
 `./asgard -p continuity_2 -l 12 -d 4`
 
@@ -342,6 +351,9 @@ solution size (MB): 4
 
 workspace size (MB): 420,907 
 
+runtime (with GPU): 9m 19.823s
+
+runtime (without GPU):
 
 ### 3D
 
@@ -356,6 +368,9 @@ solution size (MB): <1
 
 workspace size (MB): <1
 
+runtime (with GPU): 0m 2.094s
+
+runtime (without GPU): 0m 0.795s
 
 `./asgard -p coninuity_3 -l 8 d 4`
 
@@ -367,6 +382,9 @@ solution size (MB): 2
 
 workspace size (MB): 51,539
 
+runtime (with GPU): 0m 48.750s
+
+runtime (without GPU): 31m 18.417s
 
 `./asgard -p continuity_3 -l 11 -d 4`
 
@@ -378,6 +396,9 @@ solution size (MB): 12
 
 workspace size (MB): 1,594,710
 
+runtime (with GPU): 119m 9.511s
+
+runtime (without GPU):
 
 ### 6D
 
@@ -392,6 +413,9 @@ solution size (MB): 1
 
 workspace size (MB): 455
 
+runtime (with GPU): 0m 3.288s
+
+runtime (without GPU): 0m 23.532s
 
 `./asgard -p continuity_6 -l 4 -d 4`
 
@@ -403,6 +427,9 @@ solution size (MB): 16
 
 workspace size (MB): 98,698
 
+runtime (with GPU): 3m 9.969s
+
+runtime (without GPU): 83m 33.835s
 
 `./asgard -p continuity_6 -l 6 -d 4`
 
@@ -413,3 +440,7 @@ coefficient size (MB): 19
 solution size (MB): 175
 
 workspace size (MB): 112,960,000
+
+runtime (with GPU): 
+
+runtime (without GPU):
