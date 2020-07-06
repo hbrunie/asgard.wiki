@@ -306,7 +306,7 @@ Each run command is followed by size of entire problem in GPU DRAM.
 
 Approximate time per explicit timestep is given; this is for a single Titan V on our workstation. 
 
-Runtimes are measured with runs on Cori.
+Provided runtimes are total wallclock time for these runs on Cori, five explicit timesteps, both without GPU acceleration and with one GPU. 
 
 
 ### 2D
